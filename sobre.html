@@ -3,222 +3,293 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre o Studio CASA02 // Sousa/PB</title>
-  <meta name="description" content="Conheça a história, filosofia e diferenciais do Studio CASA02, escritório de arquitetura, interiores e urbanismo fundado em 2024 em Sousa, Paraíba.">
-  <link rel="stylesheet" href="style.css">
+  <title>Sobre — Studio CASA02 | Arquitetura, Interiores e Urbanismo</title>
+  <meta name="description" content="Conheça a história, os pilares e a abordagem multidisciplinar do Studio CASA02 em Sousa, Paraíba.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="surface-bone">
+<body>
 
-  <!-- HEADER GLOBAL -->
+  <!-- GLOBAL EDITORIAL HEADER -->
   <header class="site-header">
-    <div class="site-header-inner">
-      <a href="index.html" class="brand-logo" aria-label="Studio CASA02 Início">
-        Studio CASA02
-        <span>Arquitetura, Interiores e Urbanismo</span>
+    <a href="index.html" class="nav-brand" aria-label="Studio CASA02 — Início">
+      <span class="nav-brand__mark">Studio CASA02</span>
+      <span class="nav-brand__discipline">// Arquitetura, Interiores e Urbanismo</span>
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <ul class="nav-links">
+        <li><a href="index.html" class="editorial-link">Início</a></li>
+        <li><a href="projetos.html" class="editorial-link">Projetos e Serviços</a></li>
+        <li><a href="sobre.html" class="editorial-link" aria-current="page">Sobre</a></li>
+        <li><a href="contato.html" class="editorial-link">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-meta">
+      <span class="nav-meta__loc">Sousa / PB</span>
+      <a
+        href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20o%20Studio%20CASA02."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-meta__action"
+      >
+        Falar no WhatsApp <span aria-hidden="true">↗</span>
       </a>
-
-      <button class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-
-      <nav id="main-nav" aria-label="Navegação principal">
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Início</a></li>
-          <li><a href="projetos.html" class="nav-link">Projetos e Serviços</a></li>
-          <li><a href="sobre.html" class="nav-link active">Sobre</a></li>
-          <li><a href="contato.html" class="nav-link">Contato</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-cta">
-        <a href="https://wa.me/5583999999999?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20com%20o%20Studio%20CASA02." 
-           class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
-      </div>
+      <button
+        type="button"
+        class="nav-mobile-toggle"
+        id="mobileMenuOpen"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        Índice
+      </button>
     </div>
   </header>
 
   <main>
-    <!-- CABEÇALHO DA PÁGINA -->
-    <section class="section-hero">
-      <div class="container-pad">
-        <span class="section-tagline">Identidade & Filosofia</span>
-        <h1 class="display-title">Sobre o Studio CASA02</h1>
-        <p class="body-intro" style="max-width: 800px; margin-top: 14px;">
+    <!-- 01. PAGE HEADER -->
+    <section class="page-hero" aria-labelledby="sobre-title">
+      <div class="page-hero__top">
+        <div>
+          <p class="page-hero__eyebrow">01 — O Escritório</p>
+          <h1 class="page-hero__display" id="sobre-title">Sobre o Studio CASA02</h1>
+        </div>
+        <p class="page-hero__subtitle">
           Arquitetura, interiores e urbanismo com foco em pessoas, funcionalidade e identidade.
         </p>
       </div>
     </section>
 
-    <!-- MANIFESTO / QUEM SOMOS -->
-    <section class="section">
-      <div class="container-pad">
-        <div class="editorial-grid-2" style="align-items: center; margin-bottom: 50px;">
+    <!-- 02. MANIFESTO / QUEM SOMOS -->
+    <section class="editorial-band band-bone" aria-labelledby="manifesto-title">
+      <div class="monograph-split">
+        <div class="editorial-prose reveal-item">
           <div>
-            <span class="section-tagline">Manifesto</span>
-            <h2 class="display-title" style="font-size: clamp(30px, 4vw, 44px); margin-bottom: 24px;">
-              Design com propósito e compromisso com o resultado
-            </h2>
-            <p class="body-intro" style="margin-bottom: 20px;">
-              Fundado em 02 de maio de 2024 na cidade de Sousa, Paraíba, o Studio CASA02 nasceu com o propósito de aproximar a arquitetura técnica da vida real das pessoas.
-            </p>
-            <p class="body-text" style="margin-bottom: 16px;">
-              Acreditamos que um bom projeto une sensibilidade estética, viabilidade financeira e excelência no detalhamento. Seja na construção de uma casa, no projeto de uma fachada comercial ou no planejamento dos interiores, nossa dedicação é transformar necessidades complexas em espaços fluidos, elegantes e acolhedores.
-            </p>
-            <p class="body-text" style="opacity: 0.8; font-size: 14px;">
-              <strong>Dados Institucionais:</strong> Sede ativa em Sousa/PB (R. Cel. Antônio Soares, 20 - Centro). Início das atividades da matriz: 02/05/2024.
-            </p>
+            <p class="band-kicker">02 — Manifesto</p>
+            <h2 class="band-title" id="manifesto-title">Design com propósito e compromisso com o resultado</h2>
           </div>
 
-          <div class="image-frame">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" 
-                 alt="Ambiente de projeto e estúdio de arquitetura">
-            <span class="caption">Studio CASA02 — R. Cel. Antônio Soares, 20, Centro, Sousa/PB</span>
-          </div>
+          <p class="editorial-prose__intro">
+            Fundado em 02 de maio de 2024 na cidade de Sousa, Paraíba, o Studio CASA02 nasceu com o propósito de aproximar a arquitetura técnica da vida real das pessoas. Acreditamos que um bom projeto une sensibilidade estética, viabilidade financeira e excelência no detalhamento.
+          </p>
+
+          <p class="editorial-prose__body">
+            Seja na construção de uma casa, no projeto de uma fachada comercial ou no planejamento dos interiores, nossa dedicação é transformar necessidades complexas em espaços fluidos, elegantes e acolhedores.
+          </p>
+
+          <table class="spec-table" aria-label="Dados institucionais do Studio CASA02">
+            <tr>
+              <th>Razão / Marca</th>
+              <td>Studio CASA02 // Arquitetura, Interiores e Urbanismo</td>
+            </tr>
+            <tr>
+              <th>Início das Atividades</th>
+              <td>02/05/2024 — Situação cadastral ativa</td>
+            </tr>
+            <tr>
+              <th>Localização</th>
+              <td>R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</td>
+            </tr>
+            <tr>
+              <th>Atuação Confirmada</th>
+              <td>Projetos residenciais e comerciais, detalhamento de interiores, modelagem 3D e soluções urbanísticas</td>
+            </tr>
+            <tr>
+              <th>Instagram</th>
+              <td>@casa02arquitetura</td>
+            </tr>
+          </table>
         </div>
 
-        <!-- 2 Column Image Contact Sheet -->
-        <div class="contact-sheet-2col" style="margin-top: 40px;">
-          <div class="contact-sheet-item">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" 
-                 alt="Concepção Arquitetônica" loading="lazy">
-            <div class="contact-sheet-caption">
-              <strong>Estudo de Luz & Materialidade</strong><br>
-              Projetos pensados para as condições bioclimáticas do sertão paraibano.
-            </div>
+        <figure class="media-figure reveal-item">
+          <div class="media-frame media-frame--4x3" data-parallax-plate>
+            <img
+              src="assets/imagem3.png"
+              alt="Estudo em maquete 3D sobre mesa de arquitetura com pranchas técnicas e amostras de materiais"
+              class="media-frame__img"
+            >
           </div>
-          <div class="contact-sheet-item">
-            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80" 
-                 alt="Detalhamento Técnico de Interiores" loading="lazy">
-            <div class="contact-sheet-caption">
-              <strong>Detalhamento Executivo</strong><br>
-              Marcenaria e iluminação desenhadas com precisão milimétrica.
-            </div>
-          </div>
-        </div>
+          <figcaption class="media-caption-row">
+            <span class="media-caption">Estudo técnico, volumetria 3D e seleção de materiais — Sousa/PB</span>
+            <span class="media-tag">Est. 02/05/2024</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- PILARES E FILOSOFIA DE TRABALHO -->
-    <section class="section">
-      <div class="container-pad">
-        <div class="hero-content" style="margin-bottom: 30px;">
-          <div>
-            <span class="section-tagline">Nossa Base</span>
-            <h2 class="display-title" style="font-size: clamp(30px, 4vw, 44px);">Pilares de Atuação</h2>
-          </div>
-          <div>
-            <p class="display-subheading">Princípios que guiam cada prancha, render 3D e detalhamento executivo que sai da nossa prancheta.</p>
-          </div>
-        </div>
-
-        <div class="editorial-grid-3">
-          <article class="editorial-card">
-            <span class="editorial-card-number">PILAR 01</span>
-            <h3>Identidade Autoral</h3>
-            <p>Projetos únicos que respeitam a personalidade do cliente e a dinâmica de cada ambiente, fugindo de fórmulas prontas.</p>
-          </article>
-
-          <article class="editorial-card">
-            <span class="editorial-card-number">PILAR 02</span>
-            <h3>Rigor Técnico</h3>
-            <p>Informações claras e detalhadas para que a execução ocorra sem desperdícios, atrasos ou retrabalhos no canteiro de obras.</p>
-          </article>
-
-          <article class="editorial-card">
-            <span class="editorial-card-number">PILAR 03</span>
-            <h3>Transparência e Parceria</h3>
-            <p>Comunicação ágil e etapas bem definidas durante todo o desenvolvimento, assegurando previsibilidade e confiança mútua.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- DIFERENCIAIS ESTRATÉGICOS (Rust Section Panel) -->
-    <section class="panel-rust">
-      <div class="panel-rust-inner">
+    <!-- 03. PILARES E FILOSOFIA DE TRABALHO (Rust Accent Panel) -->
+    <section class="editorial-band band-rust" aria-labelledby="pilares-title">
+      <div class="band-header reveal-item">
         <div>
-          <span class="section-tagline" style="opacity: 0.9;">Diferenciais Competitivos</span>
-          <h2 class="display-title" style="font-size: clamp(32px, 4.5vw, 48px); margin-bottom: 24px;">
-            Uma visão completa para transformar espaços
-          </h2>
-          <p class="body-intro">
-            A convergência entre técnica construtiva, conforto interior e responsabilidade urbana.
+          <p class="band-kicker">03 — Pilares e Filosofia de Trabalho</p>
+          <h2 class="band-title" id="pilares-title">Estética, funcionalidade e identidade em cada etapa</h2>
+        </div>
+        <p class="band-lead">
+          Prazos, etapas claras e segurança financeira para quem constrói ou reforma.
+        </p>
+      </div>
+
+      <div class="triad-grid reveal-item">
+        <article class="triad-cell">
+          <span class="triad-cell__index">01 / Autoria</span>
+          <div>
+            <h3 class="triad-cell__title">Identidade Autoral</h3>
+            <p class="triad-cell__body">
+              Projetos únicos que respeitam a personalidade do cliente e a dinâmica de cada ambiente.
+            </p>
+          </div>
+        </article>
+
+        <article class="triad-cell">
+          <span class="triad-cell__index">02 / Técnica</span>
+          <div>
+            <h3 class="triad-cell__title">Rigor Técnico</h3>
+            <p class="triad-cell__body">
+              Informações claras e detalhadas para que a execução ocorra sem desperdícios.
+            </p>
+          </div>
+        </article>
+
+        <article class="triad-cell">
+          <span class="triad-cell__index">03 / Processo</span>
+          <div>
+            <h3 class="triad-cell__title">Transparência e Parceria</h3>
+            <p class="triad-cell__body">
+              Comunicação ágil e etapas bem definidas durante todo o desenvolvimento.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. DIFERENCIAIS ESTRATÉGICOS -->
+    <section class="editorial-band band-bone" aria-labelledby="diferenciais-title">
+      <div class="monograph-split monograph-split--reverse">
+        <figure class="media-figure reveal-item">
+          <div class="media-frame media-frame--4x5" data-parallax-plate>
+            <img
+              src="assets/hero-detail.jpg"
+              alt="Fachada contemporânea ao entardecer com brises verticais em madeira e texturas minerais"
+              class="media-frame__img"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="media-caption-row">
+            <span class="media-caption">Arquitetura sensível ao clima e à materialidade do sertão paraibano</span>
+            <span class="media-tag">@casa02arquitetura</span>
+          </figcaption>
+        </figure>
+
+        <div class="editorial-prose reveal-item">
+          <div>
+            <p class="band-kicker">04 — Diferenciais Estratégicos</p>
+            <h2 class="band-title" id="diferenciais-title">Visão integrada do lote ao detalhe</h2>
+          </div>
+
+          <div class="channel-list">
+            <div class="channel-item">
+              <span class="channel-item__label">01 / Integração</span>
+              <h3 class="channel-item__value">Abordagem Multidisciplinar</h3>
+              <p class="editorial-prose__body">
+                Integração perfeita entre a estrutura arquitetônica, o design de interiores e a inserção urbanística.
+              </p>
+            </div>
+
+            <div class="channel-item">
+              <span class="channel-item__label">02 / Território</span>
+              <h3 class="channel-item__value">Atendimento Local e Regional</h3>
+              <p class="editorial-prose__body">
+                Conhecimento das características e necessidades da região de Sousa e sertão paraibano.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. CTA FINAL -->
+    <section class="editorial-band band-bone" aria-labelledby="sobre-cta-title">
+      <div class="cta-band reveal-item">
+        <div>
+          <p class="band-kicker">05 — Reunião Inicial</p>
+          <h2 class="cta-band__title" id="sobre-cta-title">Vamos conversar sobre o seu próximo espaço?</h2>
+          <p class="cta-band__text">
+            Conheça nossa metodologia de perto e tire suas dúvidas com quem entende do assunto.
           </p>
         </div>
 
-        <div>
-          <ul class="trust-list">
-            <li class="trust-item">
-              <span class="trust-item-title">Abordagem Multidisciplinar</span>
-              <p class="body-text">Integração perfeita entre a estrutura arquitetônica, o design de interiores e a inserção urbanística. Seu projeto nasce completo e coerente.</p>
-            </li>
-            <li class="trust-item">
-              <span class="trust-item-title">Atendimento Local e Regional</span>
-              <p class="body-text">Conhecimento das características e necessidades específicas da região de Sousa e do sertão paraibano, considerando clima, fornecedores e materiais.</p>
-            </li>
-          </ul>
+        <div class="cta-band__actions">
+          <a
+            href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20com%20o%20Studio%20CASA02%20sobre%20um%20projeto."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-btn editorial-btn--solid"
+          >
+            Falar com o Studio CASA02 <span aria-hidden="true">↗</span>
+          </a>
+          <a href="contato.html" class="editorial-btn">Agendar Atendimento</a>
         </div>
       </div>
-    </section>
 
-    <!-- CTA DA PÁGINA -->
-    <section class="section">
-      <div class="container-pad" style="text-align: center; max-width: 850px; margin: 0 auto;">
-        <span class="section-tagline">Próximo Passo</span>
-        <h2 class="display-title" style="font-size: clamp(32px, 4.5vw, 50px); margin-bottom: 20px;">
-          Vamos conversar sobre o seu próximo espaço?
-        </h2>
-        <p class="body-intro" style="margin-bottom: 30px;">
-          Conheça nossa metodologia de perto e tire suas dúvidas com quem entende do assunto.
-        </p>
-        <div>
-          <a href="https://wa.me/5583999999999?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20com%20o%20Studio%20CASA02%20sobre%20um%20projeto." 
-             class="btn btn-primary" target="_blank" rel="noopener noreferrer">Falar com o Studio CASA02</a>
-        </div>
-      </div>
+      <p class="section-marker" aria-hidden="true">SOBRE</p>
     </section>
   </main>
 
-  <!-- RODAPÉ INSTITUCIONAL -->
+  <!-- INSTITUTIONAL FOOTER -->
   <footer class="site-footer">
     <div class="footer-grid">
-      <div class="footer-col">
-        <div class="brand-logo" style="margin-bottom: 16px;">
-          Studio CASA02
-          <span>Arquitetura, Interiores e Urbanismo</span>
-        </div>
-        <p class="body-text" style="max-width: 440px; margin-bottom: 16px;">
-          Desenvolvimento de projetos residenciais, comerciais, detalhamento de interiores e planejamento urbano com identidade e rigor técnico.
-        </p>
-        <p class="body-text">
-          <strong>Endereço:</strong> R. Cel. Antônio Soares, 20 - Centro – Sousa/PB
-        </p>
+      <div>
+        <p class="footer-brand">Studio CASA02 // Arquitetura, Interiores e Urbanismo</p>
+        <p class="footer-text">R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</p>
       </div>
 
-      <div class="footer-col">
-        <h4>Navegação</h4>
-        <ul class="footer-links">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="projetos.html">Projetos e Serviços</a></li>
-          <li><a href="sobre.html">Sobre</a></li>
-          <li><a href="contato.html">Contato</a></li>
-        </ul>
-      </div>
+      <ul class="footer-nav" aria-label="Links rápidos">
+        <li><a href="index.html" class="editorial-link">Início</a></li>
+        <li><a href="projetos.html" class="editorial-link">Projetos e Serviços</a></li>
+        <li><a href="sobre.html" class="editorial-link" aria-current="page">Sobre</a></li>
+        <li><a href="contato.html" class="editorial-link">Contato</a></li>
+      </ul>
 
-      <div class="footer-col">
-        <h4>Conexão</h4>
-        <ul class="footer-links">
-          <li><a href="https://instagram.com/casa02arquitetura" target="_blank" rel="noopener noreferrer">Instagram (@casa02arquitetura)</a></li>
-          <li><a href="https://wa.me/5583999999999" target="_blank" rel="noopener noreferrer">WhatsApp Oficial</a></li>
-          <li><a href="contato.html">Solicitar Orçamento</a></li>
-        </ul>
+      <div class="footer-meta">
+        <a href="https://instagram.com/casa02arquitetura" target="_blank" rel="noopener noreferrer" class="editorial-link">
+          Instagram: @casa02arquitetura <span class="editorial-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="contato.html" class="editorial-link">Solicitar Orçamento</a>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div>© 2026 Studio CASA02. Todos os direitos reservados.</div>
-      <div>Sousa, Paraíba — Brasil</div>
+      <span>© 2026 Studio CASA02. Todos os direitos reservados.</span>
+      <span>Sousa, Paraíba · Brasil</span>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <!-- MOBILE EDITORIAL INDEX DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <span class="nav-brand__mark">Studio CASA02</span>
+      <button type="button" class="nav-meta__action" id="mobileMenuClose">Fechar</button>
+    </div>
+
+    <ul class="mobile-drawer__list">
+      <li><a href="index.html" class="mobile-drawer__link">Início</a></li>
+      <li><a href="projetos.html" class="mobile-drawer__link">Projetos e Serviços</a></li>
+      <li><a href="sobre.html" class="mobile-drawer__link">Sobre</a></li>
+      <li><a href="contato.html" class="mobile-drawer__link">Contato</a></li>
+    </ul>
+
+    <div class="mobile-drawer__foot">
+      <span>R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</span>
+      <span>@casa02arquitetura · Arquitetura, Interiores e Urbanismo</span>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -3,215 +3,259 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contato — Studio CASA02 // Sousa/PB</title>
-  <meta name="description" content="Entre em contato com o Studio CASA02 em Sousa/PB. Solicite seu orçamento para projetos de arquitetura, interiores e urbanismo.">
-  <link rel="stylesheet" href="style.css">
+  <title>Contato — Studio CASA02 | Arquitetura, Interiores e Urbanismo</title>
+  <meta name="description" content="Entre em contato com o Studio CASA02 em Sousa/PB para solicitar orçamento ou agendar uma reunião sobre o seu projeto.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="surface-bone">
+<body>
 
-  <!-- HEADER GLOBAL -->
+  <!-- GLOBAL EDITORIAL HEADER -->
   <header class="site-header">
-    <div class="site-header-inner">
-      <a href="index.html" class="brand-logo" aria-label="Studio CASA02 Início">
-        Studio CASA02
-        <span>Arquitetura, Interiores e Urbanismo</span>
+    <a href="index.html" class="nav-brand" aria-label="Studio CASA02 — Início">
+      <span class="nav-brand__mark">Studio CASA02</span>
+      <span class="nav-brand__discipline">// Arquitetura, Interiores e Urbanismo</span>
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <ul class="nav-links">
+        <li><a href="index.html" class="editorial-link">Início</a></li>
+        <li><a href="projetos.html" class="editorial-link">Projetos e Serviços</a></li>
+        <li><a href="sobre.html" class="editorial-link">Sobre</a></li>
+        <li><a href="contato.html" class="editorial-link" aria-current="page">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-meta">
+      <span class="nav-meta__loc">Sousa / PB</span>
+      <a
+        href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20o%20Studio%20CASA02."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-meta__action"
+      >
+        Falar no WhatsApp <span aria-hidden="true">↗</span>
       </a>
-
-      <button class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-
-      <nav id="main-nav" aria-label="Navegação principal">
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Início</a></li>
-          <li><a href="projetos.html" class="nav-link">Projetos e Serviços</a></li>
-          <li><a href="sobre.html" class="nav-link">Sobre</a></li>
-          <li><a href="contato.html" class="nav-link active">Contato</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-cta">
-        <a href="https://wa.me/5583999999999?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." 
-           class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
-      </div>
+      <button
+        type="button"
+        class="nav-mobile-toggle"
+        id="mobileMenuOpen"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        Índice
+      </button>
     </div>
   </header>
 
   <main>
-    <!-- CABEÇALHO DA PÁGINA -->
-    <section class="section-hero">
-      <div class="container-pad">
-        <span class="section-tagline">Atendimento & Localização</span>
-        <h1 class="display-title">Fale Conosco</h1>
-        <p class="body-intro" style="max-width: 800px; margin-top: 14px;">
+    <!-- 01. PAGE HEADER -->
+    <section class="page-hero" aria-labelledby="contato-title">
+      <div class="page-hero__top">
+        <div>
+          <p class="page-hero__eyebrow">01 — Atendimento &amp; Orçamento</p>
+          <h1 class="page-hero__display" id="contato-title">Fale Conosco</h1>
+        </div>
+        <p class="page-hero__subtitle">
           Estamos prontos para ouvir sobre o seu projeto e transformar suas ideias em realidade.
         </p>
       </div>
     </section>
 
-    <!-- CONTEÚDO DE CONTATO E FORMULÁRIO -->
-    <section class="section">
-      <div class="container-pad">
-        <div class="contact-layout">
-          <!-- Coluna 1: Canais Diretos e Informações -->
-          <div class="contact-channels">
-            <div>
-              <span class="section-tagline">Canais Diretos</span>
-              <h2 class="display-title" style="font-size: clamp(26px, 3.5vw, 36px); margin-bottom: 20px;">
-                Canais de Atendimento
-              </h2>
-              <p class="body-text" style="margin-bottom: 24px;">
-                Para um retorno ágil ou esclarecimento imediato de dúvidas, acione diretamente nosso canal oficial no WhatsApp ou visite nossa sede em Sousa/PB sob agendamento.
+    <!-- 02. CHANNELS & REQUEST FORM -->
+    <section class="editorial-band band-bone" aria-labelledby="canais-title">
+      <div class="contact-layout">
+        <div class="reveal-item">
+          <p class="band-kicker" id="canais-title">02 — Canais Diretos &amp; Endereço</p>
+
+          <div class="channel-list">
+            <div class="channel-item">
+              <span class="channel-item__label">WhatsApp Business</span>
+              <p class="channel-item__value">Atendimento rápido para dúvidas e orçamentos.</p>
+              <div>
+                <a
+                  href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20o%20Studio%20CASA02."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="editorial-btn"
+                >
+                  Conversar no WhatsApp <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="channel-item">
+              <span class="channel-item__label">Endereço</span>
+              <p class="channel-item__value">R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</p>
+              <p class="channel-item__note">Observação: Atendimento presencial e reuniões sob agendamento.</p>
+            </div>
+
+            <div class="channel-item">
+              <span class="channel-item__label">Redes Sociais</span>
+              <p class="channel-item__value">
+                <a href="https://instagram.com/casa02arquitetura" target="_blank" rel="noopener noreferrer" class="editorial-link">
+                  Instagram: @casa02arquitetura <span class="editorial-link__arrow" aria-hidden="true">↗</span>
+                </a>
               </p>
-            </div>
-
-            <!-- WhatsApp Business -->
-            <div class="contact-block">
-              <h3>WhatsApp Business</h3>
-              <p class="body-text" style="margin-bottom: 14px;">Atendimento rápido para dúvidas, orçamentos e agendamento de reuniões.</p>
-              <a href="https://wa.me/5583999999999?text=Ol%C3%A1%2C%20Studio%20CASA02!%20Gostaria%20de%20iniciar%20uma%20conversa." 
-                 class="btn btn-primary" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
-            </div>
-
-            <!-- Endereço Físico -->
-            <div class="contact-block">
-              <h3>Localização do Estúdio</h3>
-              <p class="body-text">
-                <strong>Endereço:</strong> R. Cel. Antônio Soares, 20 - Centro – Sousa/PB<br>
-                <span style="font-size: 13px; opacity: 0.8; margin-top: 4px; display: inline-block;">
-                  * Atendimento presencial e reuniões sob agendamento prévio.
-                </span>
-              </p>
-            </div>
-
-            <!-- Redes Sociais -->
-            <div class="contact-block">
-              <h3>Rede Social Oficial</h3>
-              <p class="body-text" style="margin-bottom: 12px;">Acompanhe nossas atualizações de obra, renders e dia a dia de projetos.</p>
-              <a href="https://instagram.com/casa02arquitetura" class="link-editorial" target="_blank" rel="noopener noreferrer">
-                @casa02arquitetura no Instagram &rarr;
-              </a>
-            </div>
-
-            <!-- Imagem de detalhe arquitetônico emoldurada -->
-            <div class="image-frame" style="margin-top: 10px;">
-              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" 
-                   alt="Studio CASA02 Fachada e Detalhes" loading="lazy">
-              <span class="caption">Studio CASA02 — Arquitetura com identidade e rigor técnico no Centro de Sousa/PB</span>
             </div>
           </div>
 
-          <!-- Coluna 2: Formulário Rápido de Orçamento -->
-          <div style="border-top: var(--border-hairline); padding-top: 16px;">
-            <span class="section-tagline">Formulário</span>
-            <h2 class="display-title" style="font-size: clamp(26px, 3.5vw, 36px); margin-bottom: 24px;">
-              Solicite um Contato
-            </h2>
-            <p class="body-text" style="margin-bottom: 30px;">
-              Preencha os campos abaixo com os dados preliminares do seu imóvel ou terreno. Nossa equipe entrará em contato para agendar uma conversa detalhada.
-            </p>
-
-            <form id="contact-form" novalidate>
-              <div class="form-group">
-                <label for="form-name" class="form-label">Nome completo *</label>
-                <input type="text" id="form-name" class="form-input" placeholder="Seu nome ou nome da empresa" required>
-              </div>
-
-              <div class="form-group">
-                <label for="form-phone" class="form-label">Telefone / WhatsApp *</label>
-                <input type="tel" id="form-phone" class="form-input" placeholder="(83) 99999-9999" required>
-              </div>
-
-              <div class="form-group">
-                <label for="form-type" class="form-label">Tipo de Projeto</label>
-                <select id="form-type" class="form-select">
-                  <option value="Residencial">Residencial (Construção ou Reforma)</option>
-                  <option value="Comercial">Comercial (Fachada, Escritório, Loja)</option>
-                  <option value="Interiores">Design de Interiores & Marcenaria</option>
-                  <option value="Urbanismo">Soluções e Planejamento Urbanístico</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="form-message" class="form-label">Descrição do Projeto / Mensagem</label>
-                <textarea id="form-message" class="form-textarea" placeholder="Conte um pouco sobre seu terreno, imóvel ou necessidade específica..."></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Solicitação</button>
-            </form>
-
-            <!-- Mensagem de Sucesso (Editorial Feedback) -->
-            <div id="form-success" class="form-success-message">
-              <h3 style="font-family: var(--font-display); font-size: 20px; margin-bottom: 10px;">Solicitação registrada com sucesso.</h3>
-              <p style="margin-bottom: 16px;">
-                Obrigado pelo contato com o Studio CASA02. Recebemos seus dados e nossa equipe retornará em breve.
-              </p>
-              <p style="font-size: 14px; margin-bottom: 16px;">
-                Deseja adiantar sua conversa diretamente agora no WhatsApp?
-              </p>
-              <a id="whatsapp-direct-link" href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                Prosseguir no WhatsApp &rarr;
-              </a>
+          <figure class="media-figure" style="margin-top: 28px;">
+            <div class="media-frame media-frame--16x9" data-parallax-plate>
+              <img
+                src="assets/imagem1.png"
+                alt="Projeto de interiores do Studio CASA02 com marcenaria ripada e iluminação integrada"
+                class="media-frame__img"
+              >
             </div>
-          </div>
+            <figcaption class="media-caption-row">
+              <span class="media-caption">Studio CASA02 // Arquitetura, Interiores e Urbanismo</span>
+              <span class="media-tag">Sousa / PB</span>
+            </figcaption>
+          </figure>
         </div>
+
+        <form class="editorial-form reveal-item" id="contactForm" novalidate>
+          <h2 class="editorial-form__title">Solicite um Contato</h2>
+
+          <div class="form-field">
+            <label for="nome" class="form-field__label">Nome completo</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              class="form-field__control"
+              placeholder="Seu nome completo"
+              required
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="telefone" class="form-field__label">Telefone / WhatsApp</label>
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              class="form-field__control"
+              placeholder="(00) 00000-0000"
+              required
+              autocomplete="tel"
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="tipoProjeto" class="form-field__label">Tipo de Projeto</label>
+            <select id="tipoProjeto" name="tipoProjeto" class="form-field__control" required>
+              <option value="">Selecione o tipo de projeto</option>
+              <option value="Residencial">Residencial</option>
+              <option value="Comercial">Comercial</option>
+              <option value="Interiores">Interiores</option>
+              <option value="Urbanismo">Urbanismo</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="mensagem" class="form-field__label">Descrição do Projeto / Mensagem</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              class="form-field__control"
+              placeholder="Conte um pouco sobre seu terreno, imóvel ou necessidade"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="editorial-btn editorial-btn--solid">
+              Enviar Solicitação
+            </button>
+            <a
+              id="whatsappCompiledLink"
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-btn"
+              hidden
+            >
+              Enviar Resumo no WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></p>
+        </form>
       </div>
     </section>
 
-    <!-- FAIXA RUST INFORMATIVA -->
-    <section class="panel-rust">
-      <div class="container-pad" style="text-align: center; max-width: 850px; margin: 0 auto;">
-        <span class="section-tagline" style="opacity: 0.9;">Atendimento Transparente</span>
-        <h2 class="display-title" style="font-size: clamp(28px, 4vw, 42px); margin-bottom: 16px;">
-          Presença regional com rigor técnico
-        </h2>
-        <p class="body-intro">
-          Atendemos clientes em Sousa e em todo o sertão paraibano com metodologia clara, etapas orçamentárias transparentes e acompanhamento contínuo.
+    <!-- 03. RUST MONOGRAPH BAND -->
+    <section class="editorial-band band-rust" aria-label="Informações complementares de atendimento">
+      <div class="band-header band-header--open reveal-item">
+        <div>
+          <p class="band-kicker">03 — Atendimento Regional</p>
+          <h2 class="band-title">Sousa e sertão paraibano</h2>
+        </div>
+        <p class="band-lead">
+          Atendimento presencial e reuniões sob agendamento na R. Cel. Antônio Soares, 20 - Centro – Sousa/PB.
         </p>
       </div>
+
+      <p class="section-marker" aria-hidden="true">CONTATO</p>
     </section>
   </main>
 
-  <!-- RODAPÉ INSTITUCIONAL -->
+  <!-- INSTITUTIONAL FOOTER -->
   <footer class="site-footer">
     <div class="footer-grid">
-      <div class="footer-col">
-        <div class="brand-logo" style="margin-bottom: 16px;">
-          Studio CASA02
-          <span>Arquitetura, Interiores e Urbanismo</span>
-        </div>
-        <p class="body-text" style="max-width: 440px; margin-bottom: 16px;">
-          Desenvolvimento de projetos residenciais, comerciais, detalhamento de interiores e planejamento urbano com identidade e rigor técnico.
-        </p>
-        <p class="body-text">
-          <strong>Endereço:</strong> R. Cel. Antônio Soares, 20 - Centro – Sousa/PB
-        </p>
+      <div>
+        <p class="footer-brand">Studio CASA02 // Arquitetura, Interiores e Urbanismo</p>
+        <p class="footer-text">R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</p>
       </div>
 
-      <div class="footer-col">
-        <h4>Navegação</h4>
-        <ul class="footer-links">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="projetos.html">Projetos e Serviços</a></li>
-          <li><a href="sobre.html">Sobre</a></li>
-          <li><a href="contato.html">Contato</a></li>
-        </ul>
-      </div>
+      <ul class="footer-nav" aria-label="Links rápidos">
+        <li><a href="index.html" class="editorial-link">Início</a></li>
+        <li><a href="projetos.html" class="editorial-link">Projetos e Serviços</a></li>
+        <li><a href="sobre.html" class="editorial-link">Sobre</a></li>
+        <li><a href="contato.html" class="editorial-link" aria-current="page">Contato</a></li>
+      </ul>
 
-      <div class="footer-col">
-        <h4>Conexão</h4>
-        <ul class="footer-links">
-          <li><a href="https://instagram.com/casa02arquitetura" target="_blank" rel="noopener noreferrer">Instagram (@casa02arquitetura)</a></li>
-          <li><a href="https://wa.me/5583999999999" target="_blank" rel="noopener noreferrer">WhatsApp Oficial</a></li>
-          <li><a href="contato.html">Solicitar Orçamento</a></li>
-        </ul>
+      <div class="footer-meta">
+        <a href="https://instagram.com/casa02arquitetura" target="_blank" rel="noopener noreferrer" class="editorial-link">
+          Instagram: @casa02arquitetura <span class="editorial-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="projetos.html" class="editorial-link">Ver Portfólio</a>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div>© 2026 Studio CASA02. Todos os direitos reservados.</div>
-      <div>Sousa, Paraíba — Brasil</div>
+      <span>© 2026 Studio CASA02. Todos os direitos reservados.</span>
+      <span>Sousa, Paraíba · Brasil</span>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <!-- MOBILE EDITORIAL INDEX DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <span class="nav-brand__mark">Studio CASA02</span>
+      <button type="button" class="nav-meta__action" id="mobileMenuClose">Fechar</button>
+    </div>
+
+    <ul class="mobile-drawer__list">
+      <li><a href="index.html" class="mobile-drawer__link">Início</a></li>
+      <li><a href="projetos.html" class="mobile-drawer__link">Projetos e Serviços</a></li>
+      <li><a href="sobre.html" class="mobile-drawer__link">Sobre</a></li>
+      <li><a href="contato.html" class="mobile-drawer__link">Contato</a></li>
+    </ul>
+
+    <div class="mobile-drawer__foot">
+      <span>R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</span>
+      <span>@casa02arquitetura · Arquitetura, Interiores e Urbanismo</span>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

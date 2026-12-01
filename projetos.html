@@ -3,251 +3,358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projetos e Serviços — Studio CASA02 // Sousa/PB</title>
-  <meta name="description" content="Portfólio de projetos residenciais, comerciais, interiores e urbanismo do Studio CASA02 em Sousa/PB. Conheça nossa metodologia de projeto e modelagem 3D.">
-  <link rel="stylesheet" href="style.css">
+  <title>Projetos e Serviços — Studio CASA02 | Sousa/PB</title>
+  <meta name="description" content="Portfólio de projetos residenciais, comerciais, design de interiores e soluções urbanísticas do Studio CASA02 em Sousa/PB.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="surface-bone">
+<body>
 
-  <!-- HEADER GLOBAL -->
+  <!-- GLOBAL EDITORIAL HEADER -->
   <header class="site-header">
-    <div class="site-header-inner">
-      <a href="index.html" class="brand-logo" aria-label="Studio CASA02 Início">
-        Studio CASA02
-        <span>Arquitetura, Interiores e Urbanismo</span>
+    <a href="index.html" class="nav-brand" aria-label="Studio CASA02 — Início">
+      <span class="nav-brand__mark">Studio CASA02</span>
+      <span class="nav-brand__discipline">// Arquitetura, Interiores e Urbanismo</span>
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <ul class="nav-links">
+        <li><a href="index.html" class="editorial-link">Início</a></li>
+        <li><a href="projetos.html" class="editorial-link" aria-current="page">Projetos e Serviços</a></li>
+        <li><a href="sobre.html" class="editorial-link">Sobre</a></li>
+        <li><a href="contato.html" class="editorial-link">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-meta">
+      <span class="nav-meta__loc">Sousa / PB</span>
+      <a
+        href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20o%20Studio%20CASA02."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-meta__action"
+      >
+        Falar no WhatsApp <span aria-hidden="true">↗</span>
       </a>
-
-      <button class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-
-      <nav id="main-nav" aria-label="Navegação principal">
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Início</a></li>
-          <li><a href="projetos.html" class="nav-link active">Projetos e Serviços</a></li>
-          <li><a href="sobre.html" class="nav-link">Sobre</a></li>
-          <li><a href="contato.html" class="nav-link">Contato</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-cta">
-        <a href="https://wa.me/5583999999999?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20os%20projetos%20do%20Studio%20CASA02." 
-           class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
-      </div>
+      <button
+        type="button"
+        class="nav-mobile-toggle"
+        id="mobileMenuOpen"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        Índice
+      </button>
     </div>
   </header>
 
   <main>
-    <!-- CABEÇALHO DA PÁGINA -->
-    <section class="section-hero">
-      <div class="container-pad">
-        <span class="section-tagline">Portfólio & Metodologia Técnica</span>
-        <h1 class="display-title">Nosso Portfólio & Serviços</h1>
-        <p class="body-intro" style="max-width: 800px; margin-top: 14px;">
+    <!-- 01. PAGE HEADER -->
+    <section class="page-hero" aria-labelledby="projetos-title">
+      <div class="page-hero__top">
+        <div>
+          <p class="page-hero__eyebrow">01 — Portfólio &amp; Escopo</p>
+          <h1 class="page-hero__display" id="projetos-title">Nosso Portfólio &amp; Serviços</h1>
+        </div>
+        <p class="page-hero__subtitle">
           Conheça nosso trabalho e entenda como conduzimos seu projeto do conceito ao detalhamento.
         </p>
       </div>
     </section>
 
-    <!-- GALERIA DE PORTFÓLIO COM FILTROS -->
-    <section class="section">
-      <div class="container-pad">
-        <!-- Filtros de Categoria -->
-        <div class="filter-bar" role="toolbar" aria-label="Filtro de categorias de projetos">
-          <button class="filter-btn active" data-filter="all">Todos</button>
-          <button class="filter-btn" data-filter="residencial">Residencial</button>
-          <button class="filter-btn" data-filter="comercial-interiores">Comercial & Interiores</button>
-          <button class="filter-btn" data-filter="urbanismo">Urbanismo</button>
+    <!-- 02. PORTFOLIO GALLERY WITH CATEGORY FILTERS -->
+    <section class="editorial-band band-bone" aria-labelledby="galeria-title">
+      <div class="filter-bar reveal-item">
+        <div class="filter-group" role="group" aria-label="Filtrar projetos por categoria">
+          <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-btn" data-filter="residencial" aria-pressed="false">Residencial</button>
+          <button type="button" class="filter-btn" data-filter="comercial-interiores" aria-pressed="false">Comercial &amp; Interiores</button>
+          <button type="button" class="filter-btn" data-filter="urbanismo" aria-pressed="false">Urbanismo</button>
         </div>
+        <p class="filter-status" id="filterStatus" aria-live="polite">6 estudos exibidos</p>
+      </div>
 
-        <!-- Grid de Portfólio -->
-        <div class="portfolio-grid" id="portfolio-container">
-          <!-- Card 1 -->
-          <article class="portfolio-item" data-category="residencial">
-            <div class="image-frame">
-              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" 
-                   alt="Residencial Contemporâneo Sousa/PB" loading="lazy">
-            </div>
-            <div class="portfolio-info">
-              <h3 class="portfolio-title">Residencial Contemporâneo</h3>
-              <span class="portfolio-cat">Residencial — Sousa/PB</span>
-            </div>
-            <p class="caption">Estudo volumétrico com foco em ventilação cruzada, iluminação natural e materiais autênticos.</p>
-          </article>
+      <h2 class="band-kicker" id="galeria-title">02 — Galeria Visual &amp; Renders 3D</h2>
 
-          <!-- Card 2 -->
-          <article class="portfolio-item" data-category="comercial-interiores">
-            <div class="image-frame">
-              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" 
-                   alt="Ambientes Corporativos & Comerciais Sousa/PB" loading="lazy">
-            </div>
-            <div class="portfolio-info">
-              <h3 class="portfolio-title">Ambientes Corporativos & Comerciais</h3>
-              <span class="portfolio-cat">Comercial & Interiores — Sousa/PB</span>
-            </div>
-            <p class="caption">Projeto de fachada e distribuição espacial para fortalecimento de marca e fluxo otimizado de clientes.</p>
-          </article>
+      <div class="contact-grid-2">
+        <article class="media-figure portfolio-item reveal-item" data-category="residencial">
+          <div class="media-frame media-frame--4x3" data-parallax-plate>
+            <img
+              src="assets/imagem2.png"
+              alt="Residência contemporânea em Sousa/PB com painel vertical ripado em madeira e paisagismo integrado"
+              class="media-frame__img"
+            >
+          </div>
+          <div class="media-caption-row">
+            <h3 class="media-caption">Residencial Contemporâneo (Sousa/PB)</h3>
+            <span class="media-tag">Residencial</span>
+          </div>
+          <table class="spec-table" aria-label="Escopo do estudo residencial">
+            <tr>
+              <th>Escopo</th>
+              <td>Projeto arquitetônico completo do zero, fachada autoral e modelagem 3D</td>
+            </tr>
+            <tr>
+              <th>Localidade</th>
+              <td>Sousa, Paraíba</td>
+            </tr>
+          </table>
+        </article>
 
-          <!-- Card 3 -->
-          <article class="portfolio-item" data-category="comercial-interiores">
-            <div class="image-frame">
-              <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80" 
-                   alt="Detalhamento de Interiores & Marcenaria Sousa/PB" loading="lazy">
-            </div>
-            <div class="portfolio-info">
-              <h3 class="portfolio-title">Detalhamento de Interiores & Marcenaria</h3>
-              <span class="portfolio-cat">Comercial & Interiores — Sousa/PB</span>
-            </div>
-            <p class="caption">Solução sob medida de mobiliário em marcenaria nobre, iluminação embutida e paleta aconchegante.</p>
-          </article>
+        <article class="media-figure portfolio-item reveal-item" data-category="comercial-interiores">
+          <div class="media-frame media-frame--4x3" data-parallax-plate>
+            <img
+              src="assets/frame-final.png"
+              alt="Volumetria contemporânea em renderização 3D diurna com grandes vãos envidraçados"
+              class="media-frame__img"
+            >
+          </div>
+          <div class="media-caption-row">
+            <h3 class="media-caption">Ambientes Corporativos &amp; Comerciais (Sousa/PB)</h3>
+            <span class="media-tag">Comercial &amp; Interiores</span>
+          </div>
+          <table class="spec-table" aria-label="Escopo do estudo comercial">
+            <tr>
+              <th>Escopo</th>
+              <td>Otimização espacial, conformidade técnica e valorização de marca</td>
+            </tr>
+            <tr>
+              <th>Localidade</th>
+              <td>Sousa, Paraíba</td>
+            </tr>
+          </table>
+        </article>
 
-          <!-- Card 4 -->
-          <article class="portfolio-item" data-category="urbanismo">
-            <div class="image-frame">
-              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80" 
-                   alt="Soluções e Planejamento Urbanístico Sousa/PB" loading="lazy">
-            </div>
-            <div class="portfolio-info">
-              <h3 class="portfolio-title">Soluções e Planejamento Urbanístico</h3>
-              <span class="portfolio-cat">Urbanismo — Sousa/PB</span>
-            </div>
-            <p class="caption">Adequação topográfica, diretrizes viárias e ocupação inteligente do lote em conformidade regulatória.</p>
-          </article>
+        <article class="media-figure portfolio-item reveal-item" data-category="comercial-interiores residencial">
+          <div class="media-frame media-frame--4x3" data-parallax-plate>
+            <img
+              src="assets/imagem1.png"
+              alt="Sala integrada com painel ripado, revestimento em pedra natural e iluminação linear indireta"
+              class="media-frame__img"
+              loading="lazy"
+            >
+          </div>
+          <div class="media-caption-row">
+            <h3 class="media-caption">Detalhamento de Interiores &amp; Marcenaria (Sousa/PB)</h3>
+            <span class="media-tag">Interiores</span>
+          </div>
+          <table class="spec-table" aria-label="Escopo do detalhamento de interiores">
+            <tr>
+              <th>Escopo</th>
+              <td>Marcenaria sob medida, projeto luminotécnico e especificação de acabamentos</td>
+            </tr>
+            <tr>
+              <th>Localidade</th>
+              <td>Sousa, Paraíba</td>
+            </tr>
+          </table>
+        </article>
 
-          <!-- Card 5 (Complementar Residencial) -->
-          <article class="portfolio-item" data-category="residencial">
-            <div class="image-frame">
-              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" 
-                   alt="Casa Pátio — Sousa/PB" loading="lazy">
-            </div>
-            <div class="portfolio-info">
-              <h3 class="portfolio-title">Casa Pátio Residencial</h3>
-              <span class="portfolio-cat">Residencial — Sousa/PB</span>
-            </div>
-            <p class="caption">Modelagem 3D prévia aprovada pelo proprietário antes do início do canteiro de obras.</p>
-          </article>
+        <article class="media-figure portfolio-item reveal-item" data-category="urbanismo">
+          <div class="media-frame media-frame--4x3" data-parallax-plate>
+            <img
+              src="assets/hero-detail.jpg"
+              alt="Estudo urbanístico e arquitetônico com brises de madeira, pedra natural e vegetação nativa"
+              class="media-frame__img"
+              loading="lazy"
+            >
+          </div>
+          <div class="media-caption-row">
+            <h3 class="media-caption">Soluções e Planejamento Urbanístico (Sousa/PB)</h3>
+            <span class="media-tag">Urbanismo</span>
+          </div>
+          <table class="spec-table" aria-label="Escopo do planejamento urbanístico">
+            <tr>
+              <th>Escopo</th>
+              <td>Organização espacial, inserção urbana e conformidade técnica</td>
+            </tr>
+            <tr>
+              <th>Localidade</th>
+              <td>Sousa e sertão paraibano</td>
+            </tr>
+          </table>
+        </article>
 
-          <!-- Card 6 (Complementar Interiores) -->
-          <article class="portfolio-item" data-category="comercial-interiores">
-            <div class="image-frame">
-              <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1200&q=80" 
-                   alt="Cozinha Integrada e Área Gourmet Sousa/PB" loading="lazy">
-            </div>
-            <div class="portfolio-info">
-              <h3 class="portfolio-title">Área Social e Gourmet Integrada</h3>
-              <span class="portfolio-cat">Comercial & Interiores — Sousa/PB</span>
-            </div>
-            <p class="caption">Harmonização entre pedra natural, madeira e metalurgia com especificações executivas prontas.</p>
-          </article>
-        </div>
+        <article class="media-figure portfolio-item reveal-item" data-category="comercial-interiores residencial">
+          <div class="media-frame media-frame--4x3" data-parallax-plate>
+            <img
+              src="assets/imagem4.png"
+              alt="Dormitório autoral com painel em madeira, cabeceira em couro e iluminação quente"
+              class="media-frame__img"
+              loading="lazy"
+            >
+          </div>
+          <div class="media-caption-row">
+            <h3 class="media-caption">Ambientação &amp; Conforto de Interiores (Sousa/PB)</h3>
+            <span class="media-tag">Interiores</span>
+          </div>
+          <table class="spec-table" aria-label="Escopo de ambientação">
+            <tr>
+              <th>Escopo</th>
+              <td>Reforma e ambientação de espaços construídos com detalhamento executivo</td>
+            </tr>
+            <tr>
+              <th>Localidade</th>
+              <td>Sousa, Paraíba</td>
+            </tr>
+          </table>
+        </article>
+
+        <article class="media-figure portfolio-item reveal-item" data-category="residencial urbanismo">
+          <div class="media-frame media-frame--4x3" data-parallax-plate>
+            <img
+              src="assets/imagem3.png"
+              alt="Maquete em planta baixa 3D sobre mesa de arquiteto com pranchas técnicas e amostras de materiais"
+              class="media-frame__img"
+              loading="lazy"
+            >
+          </div>
+          <div class="media-caption-row">
+            <h3 class="media-caption">Modelagem 3D &amp; Estudo Preliminar (Sousa/PB)</h3>
+            <span class="media-tag">Residencial · Urbanismo</span>
+          </div>
+          <table class="spec-table" aria-label="Escopo de visualização 3D">
+            <tr>
+              <th>Escopo</th>
+              <td>Visualização 3D realista para aprovação de volumes, materiais e investimento</td>
+            </tr>
+            <tr>
+              <th>Localidade</th>
+              <td>Sousa, Paraíba</td>
+            </tr>
+          </table>
+        </article>
       </div>
     </section>
 
-    <!-- SERVIÇOS DETALHADOS (Etapas do Projeto) -->
-    <section class="section">
-      <div class="container-pad">
-        <div class="hero-content" style="margin-bottom: 30px;">
-          <div>
-            <span class="section-tagline">Metodologia Passo a Passo</span>
-            <h2 class="display-title" style="font-size: clamp(30px, 4vw, 44px);">Como trabalhamos para garantir o sucesso da sua obra</h2>
-          </div>
-          <div>
-            <p class="display-subheading">Processo estruturado para você ter segurança orçamentária e total clareza antes de construir.</p>
-          </div>
-        </div>
-
-        <div class="editorial-grid-2">
-          <article class="editorial-card">
-            <span class="editorial-card-number">ETAPA 01</span>
-            <h3>Concepção & Briefing</h3>
-            <p>Entendemos seu estilo de vida, necessidades funcionais e diretrizes orçamentárias. Realizamos um levantamento minucioso do lote ou imóvel e alinhamos as expectativas para construir um programa de necessidades preciso.</p>
-          </article>
-
-          <article class="editorial-card">
-            <span class="editorial-card-number">ETAPA 02</span>
-            <h3>Modelagem 3D & Estudo Preliminar</h3>
-            <p>Apresentação realista do espaço em 3D para você aprovar materiais, cores e volumes com total clareza. Você caminha virtualmente pelos cômodos antes de qualquer intervenção física.</p>
-          </article>
-
-          <article class="editorial-card">
-            <span class="editorial-card-number">ETAPA 03</span>
-            <h3>Detalhamento Técnico & Interiores</h3>
-            <p>Elaboração dos projetos executivos completos: marcenaria, iluminação, pontos elétricos e hidráulicos e especificação exata de acabamentos para os mestres de obras e instaladores.</p>
-          </article>
-
-          <article class="editorial-card">
-            <span class="editorial-card-number">ETAPA 04</span>
-            <h3>Soluções Urbanísticas & Acompanhamento</h3>
-            <p>Orientações para adequação espacial e acompanhamento do cumprimento do projeto. Asseguramos que o que foi desenhado e aprovado seja executado com rigor e fidelidade.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA DE CONVERSÃO DA PÁGINA (Rust Section Panel) -->
-    <section class="panel-rust">
-      <div class="panel-rust-inner">
+    <!-- 03. DETAILED SERVICES / PROCESS STEPS (Rust Accent Panel) -->
+    <section class="editorial-band band-rust" aria-labelledby="etapas-title">
+      <div class="band-header reveal-item">
         <div>
-          <span class="section-tagline" style="opacity: 0.9;">Inicie seu Projeto</span>
-          <h2 class="display-title" style="font-size: clamp(32px, 4.5vw, 48px); margin-bottom: 20px;">
-            Quer transformar seu lote ou imóvel em um projeto de alto valor?
-          </h2>
-          <p class="body-intro" style="margin-bottom: 24px;">
+          <p class="band-kicker">03 — Serviços Detalhados</p>
+          <h2 class="band-title" id="etapas-title">Como trabalhamos para garantir o sucesso da sua obra</h2>
+        </div>
+        <p class="band-lead">
+          Visualização 3D e documentação técnica para trazer previsibilidade e segurança ao seu investimento antes de executar.
+        </p>
+      </div>
+
+      <ol class="steps-list reveal-item">
+        <li class="step-row">
+          <span class="step-row__num">Etapa 01</span>
+          <h3 class="step-row__title">Concepção &amp; Briefing</h3>
+          <p class="step-row__desc">
+            Entendemos seu estilo de vida, necessidades funcionais e diretrizes orçamentárias.
+          </p>
+        </li>
+
+        <li class="step-row">
+          <span class="step-row__num">Etapa 02</span>
+          <h3 class="step-row__title">Modelagem 3D &amp; Estudo Preliminar</h3>
+          <p class="step-row__desc">
+            Apresentação realista do espaço em 3D para você aprovar materiais, cores e volumes com total clareza.
+          </p>
+        </li>
+
+        <li class="step-row">
+          <span class="step-row__num">Etapa 03</span>
+          <h3 class="step-row__title">Detalhamento Técnico &amp; Interiores</h3>
+          <p class="step-row__desc">
+            Elaboração dos projetos executivos: marcenaria, iluminação, pontos elétricos e hidráulicos e especificação de acabamentos.
+          </p>
+        </li>
+
+        <li class="step-row">
+          <span class="step-row__num">Etapa 04</span>
+          <h3 class="step-row__title">Soluções Urbanísticas &amp; Acompanhamento</h3>
+          <p class="step-row__desc">
+            Orientações para adequação espacial e acompanhamento do cumprimento do projeto.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 04. CONVERSION CTA -->
+    <section class="editorial-band band-bone" aria-labelledby="projetos-cta-title">
+      <div class="cta-band reveal-item">
+        <div>
+          <p class="band-kicker">04 — Próximo Passo</p>
+          <h2 class="cta-band__title" id="projetos-cta-title">Quer transformar seu lote ou imóvel em um projeto de alto valor?</h2>
+          <p class="cta-band__text">
             Fale conosco para apresentar suas ideias e receber um direcionamento sob medida.
           </p>
         </div>
 
-        <div style="align-self: center;">
-          <a href="https://wa.me/5583999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20de%20projeto%20com%20o%20Studio%20CASA02." 
-             class="btn btn-primary" target="_blank" rel="noopener noreferrer">Agendar Reunião de Projeto</a>
-          <div style="margin-top: 14px;">
-            <a href="contato.html" class="link-editorial">Ou preencha o formulário institucional &rarr;</a>
-          </div>
+        <div class="cta-band__actions">
+          <a
+            href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20de%20projeto%20com%20o%20Studio%20CASA02."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-btn editorial-btn--solid"
+          >
+            Agendar Reunião de Projeto <span aria-hidden="true">↗</span>
+          </a>
+          <a href="contato.html" class="editorial-btn">Solicitar Contato</a>
         </div>
       </div>
+
+      <p class="section-marker" aria-hidden="true">PROJETOS</p>
     </section>
   </main>
 
-  <!-- RODAPÉ INSTITUCIONAL -->
+  <!-- INSTITUTIONAL FOOTER -->
   <footer class="site-footer">
     <div class="footer-grid">
-      <div class="footer-col">
-        <div class="brand-logo" style="margin-bottom: 16px;">
-          Studio CASA02
-          <span>Arquitetura, Interiores e Urbanismo</span>
-        </div>
-        <p class="body-text" style="max-width: 440px; margin-bottom: 16px;">
-          Desenvolvimento de projetos residenciais, comerciais, detalhamento de interiores e planejamento urbano com identidade e rigor técnico.
-        </p>
-        <p class="body-text">
-          <strong>Endereço:</strong> R. Cel. Antônio Soares, 20 - Centro – Sousa/PB
-        </p>
+      <div>
+        <p class="footer-brand">Studio CASA02 // Arquitetura, Interiores e Urbanismo</p>
+        <p class="footer-text">R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</p>
       </div>
 
-      <div class="footer-col">
-        <h4>Navegação</h4>
-        <ul class="footer-links">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="projetos.html">Projetos e Serviços</a></li>
-          <li><a href="sobre.html">Sobre</a></li>
-          <li><a href="contato.html">Contato</a></li>
-        </ul>
-      </div>
+      <ul class="footer-nav" aria-label="Links rápidos">
+        <li><a href="index.html" class="editorial-link">Início</a></li>
+        <li><a href="projetos.html" class="editorial-link" aria-current="page">Projetos e Serviços</a></li>
+        <li><a href="sobre.html" class="editorial-link">Sobre</a></li>
+        <li><a href="contato.html" class="editorial-link">Contato</a></li>
+      </ul>
 
-      <div class="footer-col">
-        <h4>Conexão</h4>
-        <ul class="footer-links">
-          <li><a href="https://instagram.com/casa02arquitetura" target="_blank" rel="noopener noreferrer">Instagram (@casa02arquitetura)</a></li>
-          <li><a href="https://wa.me/5583999999999" target="_blank" rel="noopener noreferrer">WhatsApp Oficial</a></li>
-          <li><a href="contato.html">Solicitar Orçamento</a></li>
-        </ul>
+      <div class="footer-meta">
+        <a href="https://instagram.com/casa02arquitetura" target="_blank" rel="noopener noreferrer" class="editorial-link">
+          Instagram: @casa02arquitetura <span class="editorial-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="contato.html" class="editorial-link">Solicitar Orçamento</a>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div>© 2026 Studio CASA02. Todos os direitos reservados.</div>
-      <div>Sousa, Paraíba — Brasil</div>
+      <span>© 2026 Studio CASA02. Todos os direitos reservados.</span>
+      <span>Sousa, Paraíba · Brasil</span>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <!-- MOBILE EDITORIAL INDEX DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <span class="nav-brand__mark">Studio CASA02</span>
+      <button type="button" class="nav-meta__action" id="mobileMenuClose">Fechar</button>
+    </div>
+
+    <ul class="mobile-drawer__list">
+      <li><a href="index.html" class="mobile-drawer__link">Início</a></li>
+      <li><a href="projetos.html" class="mobile-drawer__link">Projetos e Serviços</a></li>
+      <li><a href="sobre.html" class="mobile-drawer__link">Sobre</a></li>
+      <li><a href="contato.html" class="mobile-drawer__link">Contato</a></li>
+    </ul>
+
+    <div class="mobile-drawer__foot">
+      <span>R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</span>
+      <span>@casa02arquitetura · Arquitetura, Interiores e Urbanismo</span>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

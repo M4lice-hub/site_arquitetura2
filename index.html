@@ -3,233 +3,1671 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Studio CASA02 // Arquitetura, Interiores e Urbanismo — Sousa/PB</title>
-  <meta name="description" content="Studio CASA02 em Sousa/PB. Projetos arquitetônicos residenciais, comerciais, detalhamento de interiores e soluções urbanísticas com identidade, propósito e visualização 3D.">
-  <link rel="stylesheet" href="style.css">
+  <title>Studio CASA02 — Arquitetura, Interiores e Urbanismo | Sousa/PB</title>
+  <meta name="description" content="Studio CASA02 // Arquitetura, Interiores e Urbanismo em Sousa, Paraíba. Projetos residenciais, comerciais, design de interiores e soluções urbanísticas.">
+
+  <!-- Preload critical hero visual assets -->
+  <link rel="preload" as="image" href="assets/frame-inicial.png">
+  <link rel="preload" as="image" href="assets/hero-detail.jpg">
+
+  <!-- Typography: MANNA substitutes (Space Grotesk 300/500 & Inter 400) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+
+  <!-- Shared Design System & Multi-Page Components -->
+  <link rel="stylesheet" href="css/site.css">
+
+  <style>
+    /* ==========================================================================
+       MANNA DESIGN SYSTEM TOKENS (Primary Visual Truth)
+       ========================================================================== */
+    :root {
+      /* Strict Two-Surface + Black Ink Palette */
+      --color-bone: #f2edde;
+      --color-rust: #af6446;
+      --color-ink: #000000;
+
+      /* Surfaces */
+      --surface-bone-canvas: var(--color-bone);
+      --surface-rust-panel: var(--color-rust);
+
+      /* Font Families (Scto Grotesk A -> Space Grotesk | Merlo -> Inter) */
+      --font-scto-grotesk-a: 'Scto Grotesk A', 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-merlo: 'Merlo', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Type Scale */
+      --text-caption: 14px;
+      --leading-caption: 1.29;
+      --text-body-sm: 16px;
+      --leading-body-sm: 1.5;
+      --text-subheading: 26px;
+      --leading-subheading: 1.23;
+      --text-display: 60px;
+      --leading-display: 1.29;
+
+      /* Weights */
+      --font-weight-light: 300;
+      --font-weight-regular: 400;
+      --font-weight-medium: 500;
+
+      /* Spacing & Grid */
+      --spacing-10: 10px;
+      --spacing-12: 12px;
+      --spacing-20: 20px;
+      --section-gap: 60px;
+
+      /* Non-negotiable 0px Radii */
+      --radius-images: 0px;
+      --radius-buttons: 0px;
+      --radius-containers: 0px;
+
+      /* Motion Language */
+      --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-monograph: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 0.32s;
+      --dur-reveal: 1.05s;
+    }
+
+    /* ==========================================================================
+       BASE & RESET (Flat Plane, Zero Radius, Pure Editorial Contrast)
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    html {
+      background-color: var(--surface-bone-canvas);
+      color: var(--color-ink);
+      font-family: var(--font-merlo);
+      font-weight: var(--font-weight-regular);
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body-sm);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-bone-canvas);
+      color: var(--color-ink);
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 1px solid var(--color-ink);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       HERO SCROLL STAGE (Single Hero Section with Apple-grade Sticky Depth)
+       ========================================================================== */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      /* Extended scroll track drives multi-layer cinematic parallax within the single Hero */
+      height: 245vh;
+      background-color: var(--surface-bone-canvas);
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--spacing-20);
+      background-color: var(--surface-bone-canvas);
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       01. TOP NAVIGATION (Integrated Editorial Header)
+       ========================================================================== */
+    .hero-nav {
+      position: relative;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: var(--spacing-20);
+      margin: calc(var(--spacing-20) * -1) calc(var(--spacing-20) * -1) 0;
+      padding: var(--spacing-20) var(--spacing-20) var(--spacing-12);
+      background-color: var(--surface-bone-canvas);
+      border-bottom: 1px solid var(--color-ink);
+      will-change: transform, opacity;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--spacing-12);
+      justify-self: start;
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+      animation: fadeSlideDown var(--dur-reveal) var(--ease-architectural) 0.12s forwards;
+    }
+
+    .nav-brand__mark {
+      font-family: var(--font-scto-grotesk-a);
+      font-weight: var(--font-weight-medium);
+      font-size: var(--text-body-sm);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .nav-brand__discipline {
+      font-family: var(--font-merlo);
+      font-weight: var(--font-weight-regular);
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links__item {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0);
+      animation: fadeSlideDown var(--dur-reveal) var(--ease-architectural) forwards;
+    }
+
+    .nav-links__item:nth-child(1) { animation-delay: 0.18s; }
+    .nav-links__item:nth-child(2) { animation-delay: 0.24s; }
+    .nav-links__item:nth-child(3) { animation-delay: 0.30s; }
+    .nav-links__item:nth-child(4) { animation-delay: 0.36s; }
+
+    .editorial-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-merlo);
+      font-weight: var(--font-weight-regular);
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      padding: 3px 0;
+      transition: opacity var(--dur-micro) var(--ease-architectural);
+    }
+
+    .editorial-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-ink);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.42s var(--ease-architectural);
+    }
+
+    .editorial-link:hover::after,
+    .editorial-link:focus-visible::after,
+    .editorial-link[aria-current="page"]::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .editorial-link__arrow {
+      display: inline-block;
+      transition: transform var(--dur-micro) var(--ease-architectural);
+    }
+
+    .editorial-link:hover .editorial-link__arrow {
+      transform: translate3d(2px, -2px, 0);
+    }
+
+    .nav-meta {
+      display: inline-flex;
+      align-items: center;
+      justify-self: end;
+      gap: var(--spacing-20);
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+      animation: fadeSlideDown var(--dur-reveal) var(--ease-architectural) 0.42s forwards;
+    }
+
+    .nav-meta__loc {
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      white-space: nowrap;
+    }
+
+    .nav-meta__action {
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      padding: 6px var(--spacing-12);
+      border: 1px solid var(--color-ink);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-architectural),
+                  color var(--dur-micro) var(--ease-architectural);
+    }
+
+    .nav-meta__action:hover,
+    .nav-meta__action:focus-visible {
+      background-color: var(--color-ink);
+      color: var(--color-bone);
+    }
+
+    /* Mobile navigation trigger (hidden on desktop) */
+    .nav-mobile-toggle {
+      display: none;
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      padding: 5px var(--spacing-10);
+      border: 1px solid var(--color-ink);
+    }
+
+    /* ==========================================================================
+       02. MONOGRAPH VISUAL STAGE (Video Protagonist + Architectural Detail Plate)
+       ========================================================================== */
+    .hero-canvas {
+      position: relative;
+      z-index: 10;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 2.35fr) minmax(240px, 1fr);
+      gap: var(--spacing-20);
+      padding: var(--spacing-20) 0 var(--spacing-12);
+      align-items: stretch;
+    }
+
+    /* --- Protagonist Video Column --- */
+    .video-column {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      will-change: transform, opacity;
+    }
+
+    .video-frame {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1px solid var(--color-ink);
+      background-color: var(--color-bone);
+      overflow: hidden;
+      /* Initial cinematic curtain reveal */
+      clip-path: inset(100% 0 0 0);
+      animation: frameCurtain 1.25s var(--ease-monograph) 0.15s forwards;
+      will-change: transform, clip-path;
+    }
+
+    .video-frame__media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 52%;
+      transform: scale(1.06);
+      transform-origin: center center;
+      will-change: transform;
+      /* Zero filters, zero gradients, zero overlays on the video */
+    }
+
+    .media-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-12);
+      margin-top: var(--spacing-10);
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      animation: fadeSlideUp 0.9s var(--ease-architectural) 0.65s forwards;
+    }
+
+    .media-caption {
+      font-family: var(--font-merlo);
+      font-weight: var(--font-weight-regular);
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      color: var(--color-ink);
+      margin: 0;
+    }
+
+    /* Subtle Editorial Timeline & Keyframe Controls (Outside the video) */
+    .video-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-12);
+      flex-shrink: 0;
+    }
+
+    .video-chapter-btn {
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      padding: 2px 0;
+      position: relative;
+      opacity: 0.55;
+      transition: opacity var(--dur-micro) var(--ease-architectural);
+    }
+
+    .video-chapter-btn.is-active,
+    .video-chapter-btn:hover {
+      opacity: 1;
+    }
+
+    .video-chapter-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--dur-micro) var(--ease-architectural);
+    }
+
+    .video-chapter-btn.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .video-progress-track {
+      width: 72px;
+      height: 1px;
+      background-color: rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-progress-fill {
+      position: absolute;
+      inset: 0;
+      background-color: var(--color-ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* --- Companion Editorial Column (Thematic Image + Contact-Sheet Strip) --- */
+    .editorial-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--spacing-12);
+      min-height: 0;
+      will-change: transform, opacity;
+    }
+
+    .companion-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .companion-figure__frame {
+      flex: 1 1 auto;
+      min-height: 0;
+      border: 1px solid var(--color-ink);
+      overflow: hidden;
+      background-color: var(--color-bone);
+      clip-path: inset(0 0 100% 0);
+      animation: frameCurtainDown 1.15s var(--ease-monograph) 0.35s forwards;
+      will-change: transform, clip-path;
+    }
+
+    .companion-figure__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      transform: scale(1.08);
+      will-change: transform;
+      transition: transform 0.8s var(--ease-architectural);
+    }
+
+    .companion-figure:hover .companion-figure__img {
+      transform: scale(1.02);
+    }
+
+    .companion-figure__caption {
+      margin-top: var(--spacing-10);
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      animation: fadeSlideUp 0.85s var(--ease-architectural) 0.78s forwards;
+    }
+
+    /* Two-up Contact Sheet Micro-Indicators */
+    .contact-sheet {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-12);
+      flex-shrink: 0;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      animation: fadeSlideUp 0.9s var(--ease-architectural) 0.88s forwards;
+      will-change: transform, opacity;
+    }
+
+    .contact-thumb {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      margin: 0;
+    }
+
+    .contact-thumb__frame {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      border: 1px solid var(--color-ink);
+      overflow: hidden;
+      background-color: var(--color-bone);
+    }
+
+    .contact-thumb__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-architectural);
+    }
+
+    .contact-thumb:hover .contact-thumb__img {
+      transform: scale(1.04);
+    }
+
+    .contact-thumb__caption {
+      margin-top: 6px;
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-only-thumb {
+      display: none;
+    }
+
+    /* ==========================================================================
+       03. BOTTOM LETTERING & MONOGRAPH BAND (Strictly Below Video)
+       ========================================================================== */
+    .hero-bottom {
+      position: relative;
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-10);
+      margin: 0 calc(var(--spacing-20) * -1) calc(var(--spacing-20) * -1);
+      padding: var(--spacing-12) var(--spacing-20) var(--spacing-20);
+      border-top: 1px solid var(--color-ink);
+      background-color: var(--surface-bone-canvas);
+      will-change: transform;
+    }
+
+    .hero-lettering-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--spacing-20);
+    }
+
+    .display-marker {
+      margin: 0;
+      font-family: var(--font-scto-grotesk-a);
+      font-weight: var(--font-weight-medium);
+      /* Centered around MANNA's 60px display token, scaling cleanly with viewport */
+      font-size: clamp(44px, 5.2vw, 72px);
+      line-height: 1.04;
+      letter-spacing: normal;
+      color: var(--color-ink);
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 0.28em;
+    }
+
+    .display-word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .display-word-inner {
+      display: inline-block;
+      transform: translate3d(0, 108%, 0);
+      animation: wordReveal 1.1s var(--ease-monograph) forwards;
+      will-change: transform;
+    }
+
+    .display-word-mask:nth-child(1) .display-word-inner { animation-delay: 0.32s; }
+    .display-word-mask:nth-child(2) .display-word-inner { animation-delay: 0.44s; }
+
+    .hero-editorial-note {
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 4px;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      animation: fadeSlideUp 0.9s var(--ease-architectural) 0.72s forwards;
+      will-change: transform, opacity;
+    }
+
+    .hero-editorial-note__lead {
+      margin: 0;
+      font-family: var(--font-scto-grotesk-a);
+      font-weight: var(--font-weight-light);
+      font-size: var(--text-body-sm);
+      line-height: 1.32;
+    }
+
+    .hero-editorial-note__meta {
+      margin: 0;
+      font-family: var(--font-merlo);
+      font-weight: var(--font-weight-regular);
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+    }
+
+    .hero-scroll-cue {
+      margin-top: 2px;
+      font-family: var(--font-merlo);
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      will-change: opacity, transform;
+    }
+
+    .hero-scroll-cue__arrow {
+      display: inline-block;
+      animation: subtleFloat 2.4s var(--ease-architectural) infinite;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 3px, 0); }
+    }
+
+    /* Scroll-revealed Rust Accent Ribbon (MANNA #af6446 Two-Color Discipline) */
+    .hero-rust-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 28;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--spacing-20);
+      padding: var(--spacing-12) var(--spacing-20);
+      background-color: var(--surface-rust-panel);
+      border-top: 1px solid var(--color-ink);
+      color: var(--color-ink);
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+      transform: translate3d(0, 100%, 0);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .hero-rust-band__center {
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-rust-band__scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      justify-self: end;
+    }
+
+    /* ==========================================================================
+       MOBILE OVERLAY INDEX (Bone & Rust Editorial Menu, 0px Radius)
+       ========================================================================== */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--surface-rust-panel);
+      color: var(--color-ink);
+      padding: var(--spacing-20);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--color-ink);
+      clip-path: inset(0 0 100% 0);
+      pointer-events: none;
+      transition: clip-path 0.65s var(--ease-monograph);
+    }
+
+    .mobile-drawer.is-open {
+      clip-path: inset(0 0 0 0);
+      pointer-events: auto;
+    }
+
+    .mobile-drawer__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--spacing-12);
+      border-bottom: 1px solid var(--color-ink);
+    }
+
+    .mobile-drawer__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-20);
+    }
+
+    .mobile-drawer__link {
+      font-family: var(--font-scto-grotesk-a);
+      font-weight: var(--font-weight-medium);
+      font-size: clamp(32px, 9vw, 48px);
+      line-height: 1.12;
+      display: inline-block;
+    }
+
+    .mobile-drawer__foot {
+      border-top: 1px solid var(--color-ink);
+      padding-top: var(--spacing-12);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: var(--text-caption);
+      line-height: var(--leading-caption);
+    }
+
+    /* ==========================================================================
+       KEYFRAMES (Initial Choreographed Entrance)
+       ========================================================================== */
+    @keyframes fadeSlideDown {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes frameCurtain {
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    @keyframes frameCurtainDown {
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    @keyframes wordReveal {
+      to {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Reorganized Compositions, Not Mere Scaling)
+       ========================================================================== */
+    /* Notebook / Compact Desktop */
+    @media (max-width: 1180px) {
+      .nav-brand__discipline {
+        display: none;
+      }
+
+      .hero-canvas {
+        grid-template-columns: minmax(0, 1.9fr) minmax(210px, 1fr);
+      }
+
+      .hero-rust-band__center {
+        display: none;
+      }
+
+      .hero-rust-band {
+        grid-template-columns: 1fr auto;
+      }
+    }
+
+    /* Tablet Portrait & Small Laptop */
+    @media (max-width: 900px) {
+      .hero-stage {
+        height: 205vh;
+      }
+
+      .hero-nav {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-meta__loc {
+        display: none;
+      }
+
+      .nav-mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .hero-canvas {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1.45fr) auto;
+        gap: var(--spacing-12);
+        padding: var(--spacing-12) 0;
+      }
+
+      .editorial-column {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: var(--spacing-12);
+        align-items: end;
+      }
+
+      .companion-figure__frame {
+        aspect-ratio: 4 / 3;
+      }
+
+      .hero-lettering-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-10);
+      }
+
+      .hero-editorial-note {
+        max-width: 100%;
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .hero-stage {
+        height: 185vh;
+      }
+
+      .hero-sticky {
+        padding: var(--spacing-12);
+      }
+
+      .hero-nav {
+        gap: var(--spacing-10);
+        margin: calc(var(--spacing-12) * -1) calc(var(--spacing-12) * -1) 0;
+        padding: var(--spacing-12) var(--spacing-12) var(--spacing-10);
+      }
+
+      .nav-meta {
+        gap: var(--spacing-10);
+      }
+
+      .nav-meta__action {
+        padding: 5px 8px;
+      }
+
+      .hero-canvas {
+        grid-template-rows: auto auto;
+        gap: var(--spacing-12);
+        padding: var(--spacing-12) 0;
+        align-content: space-between;
+      }
+
+      .video-frame {
+        aspect-ratio: 16 / 9;
+        flex: 0 0 auto;
+      }
+
+      .media-meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .editorial-column {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-10);
+      }
+
+      .companion-figure {
+        display: none;
+      }
+
+      .contact-sheet {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .mobile-only-thumb {
+        display: flex;
+      }
+
+      .contact-thumb__frame {
+        aspect-ratio: 1 / 1;
+      }
+
+      .contact-thumb__caption {
+        display: none;
+      }
+
+      .hero-bottom {
+        margin: 0 calc(var(--spacing-12) * -1) calc(var(--spacing-12) * -1);
+        padding: var(--spacing-10) var(--spacing-12) var(--spacing-12);
+      }
+
+      .display-marker {
+        font-size: clamp(38px, 11vw, 52px);
+      }
+
+      .hero-editorial-note__lead {
+        font-size: 16px;
+      }
+
+      .hero-rust-band {
+        padding: 8px var(--spacing-12);
+      }
+    }
+
+    /* ==========================================================================
+       ACCESSIBILITY — PREFERS-REDUCED-MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-stage {
+        height: auto;
+      }
+
+      .hero-sticky {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+      }
+
+      .nav-brand,
+      .nav-links__item,
+      .nav-meta,
+      .media-meta-row,
+      .companion-figure__caption,
+      .contact-sheet,
+      .hero-editorial-note {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+
+      .video-frame,
+      .companion-figure__frame {
+        clip-path: none !important;
+        animation: none !important;
+      }
+
+      .video-frame__media,
+      .companion-figure__img,
+      .display-word-inner {
+        transform: none !important;
+        animation: none !important;
+      }
+
+      .hero-scroll-cue {
+        display: none;
+      }
+
+      .hero-rust-band {
+        position: relative;
+        margin-top: var(--spacing-12);
+        border: 1px solid var(--color-ink);
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
 </head>
-<body class="surface-bone">
+<body>
 
-  <!-- HEADER GLOBAL -->
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a href="index.html" class="brand-logo" aria-label="Studio CASA02 Início">
-        Studio CASA02
-        <span>Arquitetura, Interiores e Urbanismo</span>
-      </a>
-
-      <button class="mobile-nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-
-      <nav id="main-nav" aria-label="Navegação principal">
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link active">Início</a></li>
-          <li><a href="projetos.html" class="nav-link">Projetos e Serviços</a></li>
-          <li><a href="sobre.html" class="nav-link">Sobre</a></li>
-          <li><a href="contato.html" class="nav-link">Contato</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-cta">
-        <a href="https://wa.me/5583999999999?text=Ol%C3%A1%2C%20Studio%20CASA02!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." 
-           class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
-      </div>
-    </div>
-  </header>
-
+  <!-- SINGLE HERO EXPERIENCE -->
   <main>
-    <!-- HERO SECTION -->
-    <section class="section-hero">
-      <div class="container-pad">
-        <span class="section-tagline">Sousa / Paraíba — Arquitetura com identidade e propósito</span>
-        
-        <div class="hero-content">
-          <div>
-            <h1 class="display-title">Transformamos suas ideias em espaços autênticos, funcionais e executáveis.</h1>
+    <section class="hero-stage" id="heroStage" aria-label="Apresentação Studio CASA02">
+      <div class="hero-sticky" id="heroSticky">
+
+        <!-- 01. TOP NAVIGATION -->
+        <header class="hero-nav" id="heroNav">
+          <a href="#heroStage" class="nav-brand" aria-label="Studio CASA02 — Início">
+            <span class="nav-brand__mark">Studio CASA02</span>
+            <span class="nav-brand__discipline">// Arquitetura, Interiores e Urbanismo</span>
+          </a>
+
+          <nav aria-label="Navegação principal">
+            <ul class="nav-links">
+              <li class="nav-links__item">
+                <a href="#heroStage" class="editorial-link" aria-current="page">Início</a>
+              </li>
+              <li class="nav-links__item">
+                <a href="projetos.html" class="editorial-link">Projetos e Serviços</a>
+              </li>
+              <li class="nav-links__item">
+                <a href="sobre.html" class="editorial-link">Sobre</a>
+              </li>
+              <li class="nav-links__item">
+                <a href="contato.html" class="editorial-link">Contato</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="nav-meta">
+            <span class="nav-meta__loc">Sousa / PB</span>
+            <a
+              href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20o%20Studio%20CASA02."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nav-meta__action"
+            >
+              Falar no WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+            <button
+              type="button"
+              class="nav-mobile-toggle"
+              id="mobileMenuOpen"
+              aria-expanded="false"
+              aria-controls="mobileDrawer"
+            >
+              Índice
+            </button>
           </div>
-          <div>
-            <p class="body-intro">Do conceito ao detalhamento de interiores e soluções urbanísticas. Projetamos a sua segurança antes mesmo do início da obra.</p>
-            <div class="hero-actions">
-              <a href="https://wa.me/5583999999999?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20Studio%20CASA02." 
-                 class="btn btn-primary" target="_blank" rel="noopener noreferrer">Solicitar Orçamento no WhatsApp</a>
-              <a href="projetos.html" class="btn btn-secondary">Conhecer Portfólio</a>
+        </header>
+
+        <!-- 02. MAIN MONOGRAPH VISUAL AREA (Video Protagonist + Editorial Plates) -->
+        <div class="hero-canvas" id="heroCanvas">
+
+          <!-- Protagonist Video Column (Zero text or overlays on the video) -->
+          <div class="video-column" id="videoColumn">
+            <div class="video-frame" id="videoFrame">
+              <video
+                id="heroVideo"
+                class="video-frame__media"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="assets/frame-inicial.png"
+                aria-label="Transformação arquitetônica de planta baixa 3D para edificação contemporânea concluída"
+              >
+                <source src="assets/hero-video.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <div class="media-meta-row">
+              <p class="media-caption">
+                01 — Do estudo em planta 3D à arquitetura executada · Visualização e rigor técnico
+              </p>
+
+              <div class="video-controls" aria-label="Capítulos da transformação em vídeo">
+                <button type="button" class="video-chapter-btn is-active" data-seek="0" aria-label="Ir para planta 3D inicial">
+                  Planta 3D
+                </button>
+                <div class="video-progress-track" aria-hidden="true">
+                  <div class="video-progress-fill" id="videoProgressFill"></div>
+                </div>
+                <button type="button" class="video-chapter-btn" data-seek="4.5" aria-label="Ir para edificação concluída">
+                  Edificação
+                </button>
+                <button type="button" class="video-chapter-btn is-active" id="videoToggleBtn" aria-label="Pausar vídeo">
+                  Pausar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Companion Architectural Plate & Contact-Sheet Strip -->
+          <aside class="editorial-column" id="editorialColumn" aria-label="Estudos de materialidade e interiores">
+            <figure class="companion-figure" id="companionFigure">
+              <div class="companion-figure__frame" id="companionFrame">
+                <img
+                  src="assets/hero-detail.jpg"
+                  alt="Detalhe arquitetônico contemporâneo ao entardecer com brises verticais em madeira, alvenaria terrosa e vegetação"
+                  class="companion-figure__img"
+                  id="companionImg"
+                >
+              </div>
+              <figcaption class="media-caption companion-figure__caption">
+                02 — Luz natural, brises e materialidade autoral · @casa02arquitetura
+              </figcaption>
+            </figure>
+
+            <div class="contact-sheet" id="contactSheet">
+              <figure class="contact-thumb">
+                <div class="contact-thumb__frame">
+                  <img
+                    src="assets/imagem2.png"
+                    alt="Fachada contemporânea com painel ripado em madeira e paisagismo integrado"
+                    class="contact-thumb__img"
+                  >
+                </div>
+                <figcaption class="contact-thumb__caption">03 — Residencial</figcaption>
+              </figure>
+
+              <figure class="contact-thumb">
+                <div class="contact-thumb__frame">
+                  <img
+                    src="assets/imagem4.png"
+                    alt="Detalhamento de interiores e marcenaria sob medida"
+                    class="contact-thumb__img"
+                  >
+                </div>
+                <figcaption class="contact-thumb__caption">04 — Interiores</figcaption>
+              </figure>
+
+              <!-- Third thumbnail only appears on mobile contact-sheet grid via CSS -->
+              <figure class="contact-thumb mobile-only-thumb">
+                <div class="contact-thumb__frame">
+                  <img
+                    src="assets/hero-detail.jpg"
+                    alt="Estudo de materialidade e luz natural"
+                    class="contact-thumb__img"
+                  >
+                </div>
+                <figcaption class="contact-thumb__caption">02 — Materialidade</figcaption>
+              </figure>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- 03. BOTTOM LETTERING (Strictly on Bone Canvas Below Video) -->
+        <div class="hero-bottom" id="heroBottom">
+          <div class="hero-lettering-row">
+            <h1 class="display-marker" id="displayMarker">
+              <span class="display-word-mask"><span class="display-word-inner">Studio</span></span>
+              <span class="display-word-mask"><span class="display-word-inner">CASA02</span></span>
+            </h1>
+
+            <div class="hero-editorial-note" id="heroNote">
+              <p class="hero-editorial-note__lead">
+                Arquitetura com identidade e propósito em Sousa/PB
+              </p>
+              <p class="hero-editorial-note__meta">
+                R. Cel. Antônio Soares, 20 - Centro · Projetos Residenciais, Comerciais, Interiores e Urbanismo
+              </p>
+              <span class="hero-scroll-cue" id="heroScrollCue" aria-hidden="true">
+                Explore em profundidade <span class="hero-scroll-cue__arrow">↓</span>
+              </span>
             </div>
           </div>
         </div>
 
-        <!-- Full-Bleed Photograph Hero -->
-        <div class="image-frame">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80" 
-               alt="Projeto Residencial Contemporâneo — Studio CASA02 Sousa/PB" 
-               class="image-full-bleed">
-          <span class="caption">Projeto Residencial — Concepção autoral, iluminação natural e integração de volumes em Sousa/PB</span>
+        <!-- Scroll-revealed MANNA Rust Panel Band anchored cleanly to bottom edge -->
+        <div class="hero-rust-band" id="heroRustBand" aria-hidden="true">
+          <span>Est. 02/05/2024 — Sousa, Paraíba</span>
+          <span class="hero-rust-band__center">
+            Do conceito ao detalhamento de interiores e soluções urbanísticas · Modelagem 3D &amp; Execução
+          </span>
+          <span class="hero-rust-band__scroll">@casa02arquitetura</span>
         </div>
+
       </div>
     </section>
 
-    <!-- RESUMO DE ÁREAS DE ATUAÇÃO -->
-    <section class="section">
-      <div class="container-pad">
-        <div class="hero-content" style="margin-bottom: 30px;">
-          <div>
-            <h2 class="display-title" style="font-size: clamp(30px, 4vw, 44px);">Soluções integradas para o seu projeto</h2>
-          </div>
-          <div>
-            <p class="display-subheading">Arquitetura, interiores e urbanismo reunidos em um processo transparente.</p>
-          </div>
-        </div>
-
-        <div class="editorial-grid-3">
-          <article class="editorial-card">
-            <span class="editorial-card-number">01 / ÁREA</span>
-            <h3>Arquitetura Residencial e Comercial</h3>
-            <p>Projetos autorais do zero ou reformas pensadas para otimizar espaço, valorizar o imóvel e atender às suas necessidades reais.</p>
-          </article>
-
-          <article class="editorial-card">
-            <span class="editorial-card-number">02 / ÁREA</span>
-            <h3>Design de Interiores</h3>
-            <p>Detalhamento preciso de marcenaria, iluminação e escolha de materiais para criar ambientes elegantes e confortáveis.</p>
-          </article>
-
-          <article class="editorial-card">
-            <span class="editorial-card-number">03 / ÁREA</span>
-            <h3>Soluções Urbanísticas</h3>
-            <p>Planejamento e organização espacial com conformidade técnica e foco em desenvolvimento funcional.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- DESTAQUES DO PORTFÓLIO (Contact Sheet Grid) -->
-    <section class="section" style="padding-bottom: 0;">
-      <div class="container-pad" style="margin-bottom: 30px;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: gap: 20px;">
-          <div>
-            <span class="section-tagline">Portfólio Selecionado</span>
-            <h2 class="display-title" style="font-size: clamp(30px, 4vw, 44px);">Projetos Recentes</h2>
-            <p class="body-text" style="margin-top: 8px;">Uma amostra da nossa busca por estética, sofisticação e precisão técnica.</p>
-          </div>
-          <div>
-            <a href="projetos.html" class="link-editorial">Ver Todos os Projetos &rarr;</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Contact Sheet 3 Columns (0px gap between column containers, 1px border) -->
-      <div class="contact-sheet">
-        <div class="contact-sheet-item">
-          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" 
-               alt="Projeto Residencial Sousa/PB" loading="lazy">
-          <div class="contact-sheet-caption">
-            <strong>Projeto Residencial — Sousa/PB</strong><br>
-            Modelagem 3D & Arquitetura Autoral
-          </div>
-        </div>
-
-        <div class="contact-sheet-item">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" 
-               alt="Projeto Comercial Sousa/PB" loading="lazy">
-          <div class="contact-sheet-caption">
-            <strong>Projeto Comercial — Sousa/PB</strong><br>
-            Otimização de Espaço & Valorização de Marca
-          </div>
-        </div>
-
-        <div class="contact-sheet-item">
-          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80" 
-               alt="Detalhamento de Interiores Sousa/PB" loading="lazy">
-          <div class="contact-sheet-caption">
-            <strong>Detalhamento de Interiores — Sousa/PB</strong><br>
-            Marcenaria & Iluminação Integrada
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO DE CONFIANÇA E AUTORIDADE (Rust Section Panel) -->
-    <section class="panel-rust">
-      <div class="panel-rust-inner">
+    <!-- ========================================================================
+         HOME — 02. RESUMO DE ÁREAS DE ATUAÇÃO
+         ======================================================================== -->
+    <section class="editorial-band band-bone" aria-labelledby="areas-heading">
+      <div class="band-header reveal-item">
         <div>
-          <span class="section-tagline" style="opacity: 0.9;">Metodologia & Previsibilidade</span>
-          <h2 class="display-title" style="font-size: clamp(32px, 4.5vw, 48px); margin-bottom: 24px;">Segurança em todas as etapas do seu investimento</h2>
-          <p class="body-intro" style="margin-bottom: 24px;">Construir ou reformar não precisa ser motivo de incerteza. No Studio CASA02, combinamos metodologia clara, modelagem 3D avançada e acompanhamento de etapas.</p>
-          <p class="body-text">Você visualiza cada detalhe do seu espaço antes de executar, evitando imprevistos e custos desnecessários.</p>
+          <p class="band-kicker">01 — Atuação</p>
+          <h2 class="band-title" id="areas-heading">Soluções integradas para o seu projeto</h2>
         </div>
+        <p class="band-lead">Arquitetura, interiores e urbanismo reunidos em um processo transparente.</p>
+      </div>
 
-        <div>
-          <ul class="trust-list">
-            <li class="trust-item">
-              <span class="trust-item-title">Previsibilidade</span>
-              <p class="body-text">Visualização 3D detalhada de todo o projeto antes da colocação do primeiro tijolo.</p>
-            </li>
-            <li class="trust-item">
-              <span class="trust-item-title">Precisão Técnica</span>
-              <p class="body-text">Projetos completos e práticos para execução sem retrabalhos ou desperdício de materiais.</p>
-            </li>
-            <li class="trust-item">
-              <span class="trust-item-title">Atendimento Personalizado</span>
-              <p class="body-text">Alinhamento constante com a sua rotina, expectativas estéticas e diretrizes de orçamento.</p>
-            </li>
-          </ul>
-        </div>
+      <div class="triad-grid reveal-item">
+        <article class="triad-cell">
+          <span class="triad-cell__index">01 / Residencial &amp; Comercial</span>
+          <div>
+            <h3 class="triad-cell__title">Arquitetura Residencial e Comercial</h3>
+            <p class="triad-cell__body">
+              Projetos autorais do zero ou reformas pensadas para otimizar espaço, valorizar o imóvel e atender às suas necessidades reais.
+            </p>
+          </div>
+        </article>
+
+        <article class="triad-cell">
+          <span class="triad-cell__index">02 / Ambientes &amp; Marcenaria</span>
+          <div>
+            <h3 class="triad-cell__title">Design de Interiores</h3>
+            <p class="triad-cell__body">
+              Detalhamento preciso de marcenaria, iluminação e escolha de materiais para criar ambientes elegantes e confortáveis.
+            </p>
+          </div>
+        </article>
+
+        <article class="triad-cell">
+          <span class="triad-cell__index">03 / Planejamento Urbano</span>
+          <div>
+            <h3 class="triad-cell__title">Soluções Urbanísticas</h3>
+            <p class="triad-cell__body">
+              Planejamento e organização espacial com conformidade técnica e foco em desenvolvimento funcional.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- CTA FINAL DA PÁGINA -->
-    <section class="section">
-      <div class="container-pad" style="text-align: center; max-width: 900px; margin: 0 auto;">
-        <span class="section-tagline">Início de Projeto</span>
-        <h2 class="display-title" style="font-size: clamp(32px, 4.5vw, 52px); margin-bottom: 20px;">Pronto para dar o primeiro passo no seu novo espaço?</h2>
-        <p class="body-intro" style="margin-bottom: 32px;">Converse diretamente com nossa equipe e agende uma reunião inicial.</p>
+    <!-- ========================================================================
+         HOME — 03. DESTAQUES DO PORTFÓLIO
+         ======================================================================== -->
+    <section class="editorial-band band-bone" aria-labelledby="portfolio-highlights-heading">
+      <div class="band-header reveal-item">
         <div>
-          <a href="https://wa.me/5583999999999?text=Ol%C3%A1!%20Gostaria%20de%20iniciar%20meu%20atendimento%20com%20o%20Studio%20CASA02." 
-             class="btn btn-primary" target="_blank" rel="noopener noreferrer">Iniciar Atendimento via WhatsApp</a>
+          <p class="band-kicker">02 — Portfólio</p>
+          <h2 class="band-title" id="portfolio-highlights-heading">Projetos Recentes</h2>
+        </div>
+        <p class="band-lead">Uma amostra da nossa busca por estética, sofisticação e precisão técnica.</p>
+      </div>
+
+      <div class="contact-grid-3">
+        <figure class="media-figure reveal-item">
+          <div class="media-frame media-frame--4x5" data-parallax-plate>
+            <img
+              src="assets/imagem2.png"
+              alt="Fachada contemporânea residencial em Sousa/PB com painel ripado em madeira e paisagismo"
+              class="media-frame__img"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="media-caption-row">
+            <span class="media-caption">Projeto Residencial — Sousa/PB</span>
+            <span class="media-tag">Modelagem 3D &amp; Arquitetura Autoral</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-figure reveal-item">
+          <div class="media-frame media-frame--4x5" data-parallax-plate>
+            <img
+              src="assets/imagem3.png"
+              alt="Estudo arquitetônico em planta 3D com pranchas técnicas e seleção de materiais"
+              class="media-frame__img"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="media-caption-row">
+            <span class="media-caption">Projeto Comercial — Sousa/PB</span>
+            <span class="media-tag">Otimização de Espaço &amp; Marca</span>
+          </figcaption>
+        </figure>
+
+        <figure class="media-figure reveal-item">
+          <div class="media-frame media-frame--4x5" data-parallax-plate>
+            <img
+              src="assets/imagem1.png"
+              alt="Sala contemporânea com painel ripado em madeira, pedra natural e iluminação indireta"
+              class="media-frame__img"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="media-caption-row">
+            <span class="media-caption">Detalhamento de Interiores — Sousa/PB</span>
+            <span class="media-tag">Marcenaria &amp; Iluminação</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="band-actions reveal-item">
+        <p class="media-caption">Do conceito ao detalhamento de interiores e soluções urbanísticas.</p>
+        <a href="projetos.html" class="editorial-btn">
+          Ver Todos os Projetos <span class="editorial-link__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         HOME — 04. SEÇÃO DE CONFIANÇA E AUTORIDADE (Rust Accent Panel)
+         ======================================================================== -->
+    <section class="editorial-band band-rust" aria-labelledby="authority-heading">
+      <div class="band-header reveal-item">
+        <div>
+          <p class="band-kicker">03 — Metodologia &amp; Segurança</p>
+          <h2 class="band-title" id="authority-heading">Segurança em todas as etapas do seu investimento</h2>
+        </div>
+        <p class="band-lead">
+          Construir ou reformar não precisa ser motivo de incerteza. No Studio CASA02, combinamos metodologia clara, modelagem 3D avançada e acompanhamento de etapas. Você visualiza cada detalhe do seu espaço antes de executar, evitando imprevistos e custos desnecessários.
+        </p>
+      </div>
+
+      <div class="triad-grid reveal-item">
+        <article class="triad-cell">
+          <span class="triad-cell__index">01 / Visualização</span>
+          <div>
+            <h3 class="triad-cell__title">Previsibilidade</h3>
+            <p class="triad-cell__body">Visualização 3D detalhada de todo o projeto.</p>
+          </div>
+        </article>
+
+        <article class="triad-cell">
+          <span class="triad-cell__index">02 / Execução</span>
+          <div>
+            <h3 class="triad-cell__title">Precisão Técnica</h3>
+            <p class="triad-cell__body">Projetos completos e práticos para execução.</p>
+          </div>
+        </article>
+
+        <article class="triad-cell">
+          <span class="triad-cell__index">03 / Proximidade</span>
+          <div>
+            <h3 class="triad-cell__title">Atendimento Personalizado</h3>
+            <p class="triad-cell__body">Alinhamento constante com a sua rotina e orçamento.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         HOME — 05. CTA FINAL
+         ======================================================================== -->
+    <section class="editorial-band band-bone" aria-labelledby="home-cta-heading">
+      <div class="cta-band reveal-item">
+        <div>
+          <p class="band-kicker">04 — Atendimento</p>
+          <h2 class="cta-band__title" id="home-cta-heading">Pronto para dar o primeiro passo no seu novo espaço?</h2>
+          <p class="cta-band__text">
+            Converse diretamente com nossa equipe e agende uma reunião inicial.
+          </p>
+        </div>
+
+        <div class="cta-band__actions">
+          <a
+            href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20inicial%20com%20o%20Studio%20CASA02."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-btn editorial-btn--solid"
+          >
+            Iniciar Atendimento via WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+          <a href="projetos.html" class="editorial-btn">Conhecer Portfólio</a>
         </div>
       </div>
+
+      <p class="section-marker" aria-hidden="true">CASA02</p>
     </section>
   </main>
 
-  <!-- RODAPÉ INSTITUCIONAL -->
+  <!-- ==========================================================================
+       RODAPÉ INSTITUCIONAL
+       ========================================================================== -->
   <footer class="site-footer">
     <div class="footer-grid">
-      <div class="footer-col">
-        <div class="brand-logo" style="margin-bottom: 16px;">
-          Studio CASA02
-          <span>Arquitetura, Interiores e Urbanismo</span>
-        </div>
-        <p class="body-text" style="max-width: 440px; margin-bottom: 16px;">
-          Desenvolvimento de projetos residenciais, comerciais, detalhamento de interiores e planejamento urbano com identidade e rigor técnico.
-        </p>
-        <p class="body-text">
-          <strong>Endereço:</strong> R. Cel. Antônio Soares, 20 - Centro – Sousa/PB
-        </p>
+      <div>
+        <p class="footer-brand">Studio CASA02 // Arquitetura, Interiores e Urbanismo</p>
+        <p class="footer-text">R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</p>
       </div>
 
-      <div class="footer-col">
-        <h4>Navegação</h4>
-        <ul class="footer-links">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="projetos.html">Projetos e Serviços</a></li>
-          <li><a href="sobre.html">Sobre</a></li>
-          <li><a href="contato.html">Contato</a></li>
-        </ul>
-      </div>
+      <ul class="footer-nav" aria-label="Links rápidos">
+        <li><a href="index.html" class="editorial-link" aria-current="page">Início</a></li>
+        <li><a href="projetos.html" class="editorial-link">Projetos e Serviços</a></li>
+        <li><a href="sobre.html" class="editorial-link">Sobre</a></li>
+        <li><a href="contato.html" class="editorial-link">Contato</a></li>
+      </ul>
 
-      <div class="footer-col">
-        <h4>Conexão</h4>
-        <ul class="footer-links">
-          <li><a href="https://instagram.com/casa02arquitetura" target="_blank" rel="noopener noreferrer">Instagram (@casa02arquitetura)</a></li>
-          <li><a href="https://wa.me/5583999999999" target="_blank" rel="noopener noreferrer">WhatsApp Oficial</a></li>
-          <li><a href="contato.html">Solicitar Orçamento</a></li>
-        </ul>
+      <div class="footer-meta">
+        <a href="https://instagram.com/casa02arquitetura" target="_blank" rel="noopener noreferrer" class="editorial-link">
+          Instagram: @casa02arquitetura <span class="editorial-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="contato.html" class="editorial-link">Solicitar Orçamento</a>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div>© 2026 Studio CASA02. Todos os direitos reservados.</div>
-      <div>Sousa, Paraíba — Brasil</div>
+      <span>© 2026 Studio CASA02. Todos os direitos reservados.</span>
+      <span>Sousa, Paraíba · Brasil</span>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <!-- MOBILE EDITORIAL INDEX DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" data-drawer-bound="true" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <span class="nav-brand__mark">Studio CASA02</span>
+      <button type="button" class="nav-meta__action" id="mobileMenuClose">Fechar</button>
+    </div>
+
+    <ul class="mobile-drawer__list">
+      <li><a href="#heroStage" class="mobile-drawer__link">Início</a></li>
+      <li><a href="projetos.html" class="mobile-drawer__link">Projetos e Serviços</a></li>
+      <li><a href="sobre.html" class="mobile-drawer__link">Sobre</a></li>
+      <li><a href="contato.html" class="mobile-drawer__link">Contato</a></li>
+    </ul>
+
+    <div class="mobile-drawer__foot">
+      <span>R. Cel. Antônio Soares, 20 - Centro – Sousa/PB</span>
+      <span>@casa02arquitetura · Arquitetura, Interiores e Urbanismo</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var heroStage = document.getElementById('heroStage');
+      var heroNav = document.getElementById('heroNav');
+      var videoColumn = document.getElementById('videoColumn');
+      var videoFrame = document.getElementById('videoFrame');
+      var heroVideo = document.getElementById('heroVideo');
+      var editorialColumn = document.getElementById('editorialColumn');
+      var companionImg = document.getElementById('companionImg');
+      var contactSheet = document.getElementById('contactSheet');
+      var heroBottom = document.getElementById('heroBottom');
+      var displayMarker = document.getElementById('displayMarker');
+      var heroNote = document.getElementById('heroNote');
+      var heroScrollCue = document.getElementById('heroScrollCue');
+      var heroRustBand = document.getElementById('heroRustBand');
+
+      var progressFill = document.getElementById('videoProgressFill');
+      var videoToggleBtn = document.getElementById('videoToggleBtn');
+      var chapterButtons = document.querySelectorAll('[data-seek]');
+
+      /* ------------------------------------------------------------------------
+         Mobile Drawer Controls
+         ------------------------------------------------------------------------ */
+      var mobileMenuOpen = document.getElementById('mobileMenuOpen');
+      var mobileMenuClose = document.getElementById('mobileMenuClose');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+
+      function setDrawer(open) {
+        if (!mobileDrawer || !mobileMenuOpen) return;
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        mobileMenuOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if (mobileMenuOpen) {
+        mobileMenuOpen.addEventListener('click', function () { setDrawer(true); });
+      }
+      if (mobileMenuClose) {
+        mobileMenuClose.addEventListener('click', function () { setDrawer(false); });
+      }
+      if (mobileDrawer) {
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setDrawer(false); });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         Video Protagonist: Chapter Seek, Play/Pause & Progress Sync
+         ------------------------------------------------------------------------ */
+      if (heroVideo) {
+        // Ensure smooth autoplay on browsers requiring programmatic kick
+        var playPromise = heroVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {
+            if (videoToggleBtn) videoToggleBtn.textContent = 'Reproduzir';
+          });
+        }
+
+        chapterButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetTime = parseFloat(btn.getAttribute('data-seek')) || 0;
+            if (heroVideo.readyState >= 1) {
+              heroVideo.currentTime = targetTime;
+              if (heroVideo.paused) {
+                heroVideo.play().catch(function () {});
+                if (videoToggleBtn) videoToggleBtn.textContent = 'Pausar';
+              }
+            }
+          });
+        });
+
+        if (videoToggleBtn) {
+          videoToggleBtn.addEventListener('click', function () {
+            if (heroVideo.paused) {
+              heroVideo.play().catch(function () {});
+              videoToggleBtn.textContent = 'Pausar';
+              videoToggleBtn.setAttribute('aria-label', 'Pausar vídeo');
+            } else {
+              heroVideo.pause();
+              videoToggleBtn.textContent = 'Reproduzir';
+              videoToggleBtn.setAttribute('aria-label', 'Reproduzir vídeo');
+            }
+          });
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         Cinematic Multi-Layer Scroll Parallax Engine (Apple-inspired Damped Lerp)
+         ------------------------------------------------------------------------ */
+      var currentProgress = 0;
+      var targetProgress = 0;
+      var isTicking = false;
+
+      function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+      }
+
+      function lerp(start, end, amt) {
+        return start + (end - start) * amt;
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function computeTargetProgress() {
+        if (!heroStage) return 0;
+        var rect = heroStage.getBoundingClientRect();
+        var scrollable = heroStage.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return 0;
+        return clamp(-rect.top / scrollable, 0, 1);
+      }
+
+      function applyParallax(p) {
+        var isDesktop = window.innerWidth > 900;
+        var ep = easeOutCubic(p);
+
+        // 1. Top Navigation: subtle upward compression
+        if (heroNav) {
+          var navY = -6 * ep;
+          heroNav.style.transform = 'translate3d(0, ' + navY.toFixed(2) + 'px, 0)';
+        }
+
+        // 2. Video Protagonist Layer: optical lens push-in + gentle upward float
+        if (videoFrame && heroVideo) {
+          var frameScale = lerp(1.0, isDesktop ? 1.022 : 1.015, ep);
+          var frameY = lerp(0, isDesktop ? -12 : -8, ep);
+          videoFrame.style.transform = 'translate3d(0, ' + frameY.toFixed(2) + 'px, 0) scale(' + frameScale.toFixed(4) + ')';
+          videoFrame.style.transformOrigin = 'left center';
+
+          // Counter-scale inside the frame creates optical lens depth without blurring
+          var mediaScale = lerp(1.06, 1.0, p);
+          var mediaY = lerp(0, -10, p);
+          heroVideo.style.transform = 'translate3d(0, ' + mediaY.toFixed(2) + 'px, 0) scale(' + mediaScale.toFixed(4) + ')';
+        }
+
+        if (videoColumn) {
+          var colY = lerp(0, isDesktop ? -10 : -4, p);
+          videoColumn.style.transform = 'translate3d(0, ' + colY.toFixed(2) + 'px, 0)';
+        }
+
+        // 3. Companion Editorial Column: faster upward parallax velocity for depth separation
+        if (editorialColumn) {
+          var edY = lerp(0, isDesktop ? -42 : -16, p);
+          var edOpacity = lerp(1, isDesktop ? 0.88 : 0.94, p);
+          editorialColumn.style.transform = 'translate3d(0, ' + edY.toFixed(2) + 'px, 0)';
+          editorialColumn.style.opacity = edOpacity.toFixed(3);
+        }
+
+        if (companionImg) {
+          var imgScale = lerp(1.08, 1.0, p);
+          var imgY = lerp(-8, 10, p);
+          companionImg.style.transform = 'translate3d(0, ' + imgY.toFixed(2) + 'px, 0) scale(' + imgScale.toFixed(4) + ')';
+        }
+
+        if (contactSheet && isDesktop) {
+          var sheetY = lerp(0, -22, p);
+          contactSheet.style.transform = 'translate3d(0, ' + sheetY.toFixed(2) + 'px, 0)';
+        } else if (contactSheet) {
+          contactSheet.style.transform = '';
+        }
+
+        // 4. Rust Monograph Band Reveal at final scroll phase (p: 0.42 -> 0.92)
+        var bandP = clamp((p - 0.42) / 0.50, 0, 1);
+        var bandEased = easeOutCubic(bandP);
+
+        if (heroRustBand) {
+          var bandY = lerp(100, 0, bandEased);
+          heroRustBand.style.transform = 'translate3d(0, ' + bandY.toFixed(2) + '%, 0)';
+          heroRustBand.style.opacity = bandEased.toFixed(3);
+          heroRustBand.setAttribute('aria-hidden', bandP < 0.2 ? 'true' : 'false');
+        }
+
+        // Bottom lettering lifts cleanly out of the rising Rust band's path
+        if (heroBottom) {
+          var bottomY = lerp(0, isDesktop ? -40 : -34, bandEased);
+          heroBottom.style.transform = 'translate3d(0, ' + bottomY.toFixed(2) + 'px, 0)';
+        }
+
+        if (displayMarker) {
+          var markerX = lerp(0, isDesktop ? 16 : 0, ep);
+          var markerScale = lerp(1.0, 0.96, ep);
+          displayMarker.style.transform = 'translate3d(' + markerX.toFixed(2) + 'px, 0, 0) scale(' + markerScale.toFixed(4) + ')';
+          displayMarker.style.transformOrigin = 'left bottom';
+        }
+
+        if (heroNote) {
+          var noteY = lerp(0, -6, p);
+          var noteOpacity = lerp(1, 0.82, p);
+          heroNote.style.transform = 'translate3d(0, ' + noteY.toFixed(2) + 'px, 0)';
+          heroNote.style.opacity = noteOpacity.toFixed(3);
+        }
+
+        if (heroScrollCue) {
+          var cueOpacity = clamp(1 - p * 6, 0, 1);
+          heroScrollCue.style.opacity = cueOpacity.toFixed(3);
+        }
+      }
+
+      function tick() {
+        isTicking = true;
+
+        // Sync live video progress bar & chapter indicator
+        if (heroVideo && heroVideo.duration > 0 && progressFill) {
+          var ratio = heroVideo.currentTime / heroVideo.duration;
+          progressFill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+
+          chapterButtons.forEach(function (btn) {
+            var seekVal = parseFloat(btn.getAttribute('data-seek')) || 0;
+            var isSecondHalf = heroVideo.currentTime >= 3.5;
+            btn.classList.toggle('is-active', seekVal > 0 ? isSecondHalf : !isSecondHalf);
+          });
+        }
+
+        if (!prefersReducedMotion) {
+          currentProgress += (targetProgress - currentProgress) * 0.09;
+          if (Math.abs(targetProgress - currentProgress) < 0.0004) {
+            currentProgress = targetProgress;
+          }
+          applyParallax(currentProgress);
+        }
+
+        // Keep running smoothly while video plays or scroll settles
+        var scrollActive = !prefersReducedMotion && Math.abs(targetProgress - currentProgress) >= 0.0004;
+        var videoPlaying = heroVideo && !heroVideo.paused && !heroVideo.ended;
+
+        if (scrollActive || videoPlaying) {
+          window.requestAnimationFrame(tick);
+        } else {
+          isTicking = false;
+        }
+      }
+
+      function scheduleTick() {
+        if (!isTicking) {
+          window.requestAnimationFrame(tick);
+        }
+      }
+
+      if (!prefersReducedMotion) {
+        window.addEventListener('scroll', function () {
+          targetProgress = computeTargetProgress();
+          scheduleTick();
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+          targetProgress = computeTargetProgress();
+          scheduleTick();
+        }, { passive: true });
+
+        targetProgress = computeTargetProgress();
+        applyParallax(targetProgress);
+      }
+
+      if (heroVideo) {
+        heroVideo.addEventListener('play', scheduleTick);
+        heroVideo.addEventListener('timeupdate', scheduleTick);
+      }
+
+      scheduleTick();
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -27,10 +27,9 @@ briefieng.md
 
 2. Principais seções
 Header / Navegação: Logotipo, links de navegação e botão de contato rápido.   
-Screenshot from 2026-11-09 18-36-47.png
 
 Hero Section: Destaque visual com fotografia/render 3D de alto padrão, proposta de valor e CTA principal.   
-Screenshot from 2026-11-09 18-36-47.png
+
 
 Resumo de Áreas de Atuação: Cards visuais resumindo Arquitetura, Interiores e Urbanismo.   
 briefieng.md
